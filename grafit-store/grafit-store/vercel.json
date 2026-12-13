@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "functions": {
+    "api/server.js": {
+      "includeFiles": "data/**,public/**",
+      "memory": 512,
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    { "source": "/((?!img/|js/|styles\\.css|favicon\\.ico).*)", "destination": "/api/server" }
+  ]
+}
