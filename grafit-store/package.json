@@ -8,6 +8,5 @@
     "seed": "node tools/seed.js",
     "backup": "bash tools/backup.sh"
   },
-  "engines": { "node": ">=18" },
   "dependencies": {}
 }

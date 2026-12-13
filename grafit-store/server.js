@@ -789,10 +789,19 @@ const handler = async (req, res) => {
   await serveStatic(req, res, pathname);
 };
 
-/* Local / VPS / Render / Railway: a normal long-running HTTP server.
-   Vercel: api/index.js re-exports this handler as a serverless function. */
-if (require.main === module) {
-  http.createServer((req, res) => { handler(req, res).catch(e => { console.error(e); fail(res, 500, 'Внутренняя ошибка сервера'); }); })
-    .listen(PORT, HOST, () => console.log(`ГРАФИТ store running on http://${HOST}:${PORT}`));
-}
+/* One entry point for every platform.
+   - Locally / VPS / Render / Railway: a normal long-running HTTP server.
+   - Vercel (CLI 47+): zero-config Node server detection looks for a root
+     server.js and CAPTURES the http.Server created by a listen() call made
+     during module startup. That is why listen() must be unconditional here:
+     guarding it with `require.main === module` leaves Vercel with no server
+     to route requests to and produces FUNCTION_INVOCATION_FAILED.
+   The port passed to listen() is ignored by Vercel; it is used only locally. */
+const server = http.createServer((req, res) => {
+  handler(req, res).catch(e => { console.error(e); if (!res.headersSent) fail(res, 500, 'Внутренняя ошибка сервера'); });
+});
+server.listen(PORT, HOST, () => console.log(`ГРАФИТ store running on http://${HOST}:${PORT}`));
+
 module.exports = handler;
+module.exports.default = handler;
+module.exports.server = server;

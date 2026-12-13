@@ -197,31 +197,33 @@ GET    /robots.txt, /sitemap.xml
 
 ### Vercel
 
-В проекте есть `vercel.json` и `api/index.js`: тот же обработчик запросов, что использует локальный сервер, экспортируется как serverless-функция. После `git add . && git commit && git push` Vercel пересоберёт проект сам. Статика из `public/` отдаётся CDN, остальные пути (`/api/*`, `/robots.txt`, `/sitemap.xml`, ЧПУ-страницы) уходят в функцию.
+Vercel CLI 47+ (в логах сборки — `Vercel CLI 68.9.0`) поддерживает **zero‑config Node‑серверы**: он сам находит корневой `server.js`, перехватывает `http.Server`, созданный вызовом `listen()` при загрузке модуля, и направляет запросы на внутренний порт. Специальная папка `api/` и `rewrites` **не нужны и вредны**.
 
-**Устройство адаптера (важно при правках):**
+**Устройство (важно при правках):**
 
-- `api/index.js` — единственная функция. `vercel.json` переписывает `/(.*)` в `/api/index?__path=/$1`.
-- Актуальные сборки Vercel передают в `req.url` **путь назначения** (`/api/index`), а не исходный. `restoreVercelPath()` в `server.js` восстанавливает исходный путь из `__path`. Если Vercel передаёт исходный URL (старое поведение), функция ничего не меняет.
-- `data/shell.js` и `data/db.json` подключаются обычным `require()` — Node File Trace кладёт их внутрь бандла, поэтому старт функции не зависит от `__dirname` и `includeFiles`. **При изменении `public/index.html` перегенерируйте `data/shell.js`** (это `module.exports = "<содержимое index.html>";`).
-- `includeFiles: "public/**"` подстраховывает раздачу CSS/JS/изображений, если CDN их не отдал.
-- В `vercel.json` намеренно **нет** `memory` и `maxDuration`: с включённым Fluid compute (по умолчанию у новых проектов) `memory` в конфиге вызывает ошибку валидации. Память задаётся в настройках проекта.
+- `server.js` вызывает `listen()` **безусловно**, без обёртки `if (require.main === module)`. Именно по этому вызову Vercel перехватывает сервер. Если спрятать `listen()` под условие — сборка пройдёт, но каждый запрос упадёт с `FUNCTION_INVOCATION_FAILED`. Порт в `listen()` на Vercel игнорируется.
+- `vercel.json` минимален: только `$schema` и `functions.server.js.includeFiles = "public/**"`. Никаких `rewrites`, `memory`, `maxDuration`. При включённом Fluid compute `memory` в конфиге игнорируется/вызывает предупреждение.
+- Статика `public/**` отдаётся CDN Vercel (`/styles.css`, `/js/*`, `/img/*`). Функция обрабатывает `/api/*`, `/robots.txt`, `/sitemap.xml`, `/` и ЧПУ‑страницы.
+- `data/db.json` и `data/shell.js` подключаются литеральным `require()` — Node File Trace кладёт их прямо в бандл, поэтому старт функции не зависит от `__dirname` и от доступности файловой системы. **При изменении `public/index.html` перегенерируйте `data/shell.js`** (это `module.exports = "<содержимое index.html>";`).
+- Изменяемые данные пишутся в `/tmp` (файловая система функции доступна только для чтения).
+
+**При обновлении со старой версии обязательно удалите** папку `api/` и старый `vercel.json` с `rewrites` — иначе Vercel создаст вторую функцию и будет слать запросы не туда.
 
 ```bash
-git add .
-git commit -m "Fix Vercel serverless adapter"
+git add -A
+git commit -m "Vercel zero-config Node server"
 git push
 ```
 
-**Диагностика.** `GET /api/health` возвращает JSON с режимом (`vercel-serverless` / `node-server`), версией Node, путями и числом товаров. Если он отвечает — функция стартует нормально и проблема в роутинге; если нет — смотрите **Deployments → Functions → Logs** в Vercel.
+**Диагностика.** `GET /api/health` возвращает JSON с режимом (`vercel-serverless` / `node-server`), версией Node, путями и числом товаров. Если он отвечает — сервер стартует нормально.
 
 | Симптом | Причина и действие |
 |---|---|
-| `FUNCTION_INVOCATION_FAILED` | Откройте логи функции. Чаще всего задеплоена старая версия с `server.listen()` — убедитесь, что `vercel.json`, `api/index.js` и новый `server.js` реально лежат в корне репозитория, и что Vercel сделал **новый** деплой |
-| `DEPLOYMENT_NOT_FOUND` | Проект удалён или нет активного production-деплоя. Переимпортируйте репозиторий заново |
-| `Invalid vercel.json` | Уберите `memory` / `maxDuration` (Fluid compute) и проверьте JSON валидатором |
-| Всё отдаёт 404 JSON | Не работает восстановление `__path` — проверьте, что rewrite именно `/api/index?__path=/$1` |
-| Белый экран, но API отвечает | Статика не загрузилась: проверьте `Root Directory` в настройках проекта (должен быть корень репозитория) и `GET /styles.css` |
+| `FUNCTION_INVOCATION_FAILED` | В логе сборки должно быть «корневая точка входа server.js». Проверьте, что задеплоен **новый** `server.js` с безусловным `listen()`, что папка `api/` удалена, а в Vercel сделан Redeploy без кэша сборки |
+| `DEPLOYMENT_NOT_FOUND` | Проект удалён или нет активного production‑деплоя. Переимпортируйте репозиторий заново |
+| `Invalid vercel.json` / предупреждение про `memory` | Уберите `memory` и `maxDuration`; проверьте JSON валидатором |
+| Белый экран, но `/api/health` отвечает | Статика не загрузилась: проверьте `Root Directory` и `GET /styles.css` |
+| Всё отдаёт 404 | Остался старый `vercel.json` с `rewrites` на `/api/server` |
 
 **Root Directory** в настройках Vercel должен указывать на папку, где лежит `vercel.json`. Если вы распаковали архив с вложенной папкой `grafit-store`, укажите `grafit-store` либо перенесите файлы в корень репозитория.
 

@@ -46,9 +46,9 @@
   ],
   "sessions": [
     {
-      "token": "s_a73b7da91fd36f446d2a08fddbdc78ec0e01",
+      "token": "s_77ee29968cc1cd6b83bdaf3e57c168abd25f",
       "userId": "u1",
-      "expiresAt": 1798380128603
+      "expiresAt": 1798381274870
     }
   ],
   "categories": [
@@ -6946,6 +6946,28 @@
   ],
   "orderCounter": 1044,
   "requests": [
+    {
+      "id": "r6beaa0715de2",
+      "type": "build",
+      "status": "Новая",
+      "createdAt": "2026-12-13T14:21:13.887Z",
+      "payload": {
+        "budget": "до 60 000 ₽",
+        "purpose": "Домашний компьютер",
+        "priorities": "",
+        "cpu": "",
+        "oldParts": "",
+        "wishes": "",
+        "comment": "",
+        "name": "Тест",
+        "phone": "+7 (999) 222-33-44",
+        "email": "test@example.ru"
+      },
+      "files": [],
+      "source": "Сайт / /custom-build",
+      "manager": "",
+      "comments": ""
+    },
     {
       "id": "r862d6caa5b5c",
       "type": "build",
