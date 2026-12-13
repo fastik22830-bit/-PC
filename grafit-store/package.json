@@ -1,0 +1,13 @@
+{
+  "name": "grafit-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ГРАФИТ — демонстрационная торговая платформа: интернет-магазин компьютерной техники, конфигуратор ПК и B2B-отдел",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node tools/seed.js",
+    "backup": "bash tools/backup.sh"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {}
+}

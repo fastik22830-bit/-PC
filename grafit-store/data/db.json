@@ -1,0 +1,6943 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "email": "admin@grafit-pc.ru",
+      "name": "Алексей",
+      "surname": "Соколов",
+      "phone": "+7 (495) 120-40-60",
+      "role": "admin",
+      "addresses": [],
+      "createdAt": "2025-01-10",
+      "salt": "c962696c6f7b666b6fcb7fa4e8e6ffc7",
+      "passwordHash": "81efe87d2b38562fb5a715bfaff08a3dbf74a3ef08fe68135df0fb55d38ad533a1d5281d95201affeb49e60c6397e3c6e0ea7f5f957130b4fc311f841a60d0c9"
+    },
+    {
+      "id": "u2",
+      "email": "manager@grafit-pc.ru",
+      "name": "Мария",
+      "surname": "Ковалёва",
+      "phone": "+7 (495) 120-40-61",
+      "role": "manager",
+      "addresses": [],
+      "createdAt": "2025-03-02",
+      "salt": "233be619e6283a5b8fdf1b863db7a250",
+      "passwordHash": "b478c8e6ce629c3b8d9d53a796d90e970d88f0b5c66ab912456d0dafce2827b4f656d31f1ec2fbfac8a97958f31b1dca89d8c3811a9b509bb27ba99073657236"
+    },
+    {
+      "id": "u3",
+      "email": "client@example.ru",
+      "name": "Иван",
+      "surname": "Петров",
+      "phone": "+7 (916) 555-22-11",
+      "role": "customer",
+      "addresses": [
+        {
+          "id": "a1",
+          "city": "Москва",
+          "address": "ул. Тверская, 12, кв. 45",
+          "primary": true
+        }
+      ],
+      "createdAt": "2026-02-14",
+      "salt": "8eb563f25871a3546aaaf4dee829d4b5",
+      "passwordHash": "0f6d3e568ceecef5ff8046653131960a55b71cab4500bd0cbb34ec6308de664674296f0f75249557d073d7ebe9fb8eeedf0a8e1c844cda2e194c0811a8418aed"
+    }
+  ],
+  "sessions": [],
+  "categories": [
+    {
+      "id": "pc",
+      "path": "/computers",
+      "name": "Готовые компьютеры",
+      "short": "Готовые ПК",
+      "group": "computers",
+      "image": "/img/pc-office.webp",
+      "h1": "Готовые компьютеры и системные блоки",
+      "description": "Собственные сборки ГРАФИТ: офисные, домашние, игровые и профессиональные системы. Каждый компьютер проходит стресс-тест и проверку стабильности перед выдачей.",
+      "seoTitle": "Купить готовый компьютер в Москве — системные блоки ГРАФИТ",
+      "seoDescription": "Готовые ПК и системные блоки собственной сборки: офисные, игровые, рабочие станции. Гарантия до 3 лет, доставка по Москве и России.",
+      "filters": [
+        {
+          "key": "sub",
+          "label": "Тип компьютера",
+          "type": "enum"
+        },
+        {
+          "key": "brand",
+          "label": "Производитель платформы",
+          "type": "enum"
+        },
+        {
+          "key": "cpu",
+          "label": "Процессор",
+          "type": "enum"
+        },
+        {
+          "key": "gpu",
+          "label": "Видеокарта",
+          "type": "enum"
+        },
+        {
+          "key": "ram",
+          "label": "Оперативная память",
+          "type": "enum"
+        },
+        {
+          "key": "storage",
+          "label": "Накопитель",
+          "type": "enum"
+        }
+      ]
+    },
+    {
+      "id": "cpu",
+      "path": "/cpu",
+      "name": "Процессоры",
+      "short": "Процессоры",
+      "group": "components",
+      "image": "/img/cpu.webp",
+      "h1": "Процессоры для компьютера",
+      "description": "Процессоры Intel и AMD для игровых сборок, рабочих станций и офисных систем. Подбирайте по сокету, числу ядер и задачам.",
+      "seoTitle": "Купить процессор в Москве — Intel и AMD, цены и наличие",
+      "seoDescription": "Каталог процессоров Intel и AMD: сокеты LGA1700, LGA1851, AM5, AM4. Фильтры по ядрам, частоте и кэшу, гарантия и доставка.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "socket",
+          "label": "Сокет",
+          "type": "enum"
+        },
+        {
+          "key": "cores",
+          "label": "Количество ядер",
+          "type": "range",
+          "unit": ""
+        },
+        {
+          "key": "threads",
+          "label": "Количество потоков",
+          "type": "range",
+          "unit": ""
+        },
+        {
+          "key": "frequency",
+          "label": "Частота, ГГц",
+          "type": "range",
+          "unit": "ГГц"
+        },
+        {
+          "key": "cache",
+          "label": "Кэш L3, МБ",
+          "type": "range",
+          "unit": "МБ"
+        },
+        {
+          "key": "graphics",
+          "label": "Встроенная графика",
+          "type": "enum"
+        },
+        {
+          "key": "tdp",
+          "label": "TDP, Вт",
+          "type": "range",
+          "unit": "Вт"
+        }
+      ]
+    },
+    {
+      "id": "gpu",
+      "path": "/gpu",
+      "name": "Видеокарты",
+      "short": "Видеокарты",
+      "group": "components",
+      "image": "/img/gpu.webp",
+      "h1": "Видеокарты для игр и профессиональных задач",
+      "description": "Графические ускорители NVIDIA и AMD. Подбор по объёму памяти, длине корпуса и требуемой мощности блока питания.",
+      "seoTitle": "Купить видеокарту в Москве — NVIDIA и AMD в наличии",
+      "seoDescription": "Видеокарты RTX и Radeon: фильтр по объёму памяти, типу GDDR, длине и интерфейсу. Проверка совместимости с корпусом и БП.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель GPU",
+          "type": "enum"
+        },
+        {
+          "key": "gpu",
+          "label": "Модель GPU",
+          "type": "enum"
+        },
+        {
+          "key": "vram",
+          "label": "Видеопамять, ГБ",
+          "type": "range",
+          "unit": "ГБ"
+        },
+        {
+          "key": "memoryType",
+          "label": "Тип памяти",
+          "type": "enum"
+        },
+        {
+          "key": "frequency",
+          "label": "Частота, МГц",
+          "type": "range",
+          "unit": "МГц"
+        },
+        {
+          "key": "length",
+          "label": "Длина, мм",
+          "type": "range",
+          "unit": "мм"
+        },
+        {
+          "key": "interface",
+          "label": "Интерфейс",
+          "type": "enum"
+        }
+      ]
+    },
+    {
+      "id": "motherboard",
+      "path": "/motherboards",
+      "name": "Материнские платы",
+      "short": "Материнские платы",
+      "group": "components",
+      "image": "/img/motherboard.webp",
+      "h1": "Материнские платы",
+      "description": "Платы ATX, Micro-ATX и Mini-ITX под сокеты Intel и AMD с поддержкой DDR4 и DDR5.",
+      "seoTitle": "Купить материнскую плату в Москве — ATX, mATX, ITX",
+      "seoDescription": "Материнские платы для процессоров Intel и AMD: сокет, чипсет, форм-фактор, тип и объём памяти. Подбор под конфигуратор ПК.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "socket",
+          "label": "Сокет",
+          "type": "enum"
+        },
+        {
+          "key": "chipset",
+          "label": "Чипсет",
+          "type": "enum"
+        },
+        {
+          "key": "formFactor",
+          "label": "Форм-фактор",
+          "type": "enum"
+        },
+        {
+          "key": "ramType",
+          "label": "Тип памяти",
+          "type": "enum"
+        },
+        {
+          "key": "maxRam",
+          "label": "Макс. объём RAM, ГБ",
+          "type": "range",
+          "unit": "ГБ"
+        }
+      ]
+    },
+    {
+      "id": "ram",
+      "path": "/ram",
+      "name": "Оперативная память",
+      "short": "Оперативная память",
+      "group": "components",
+      "image": "/img/ram.webp",
+      "h1": "Оперативная память DDR4 и DDR5",
+      "description": "Комплекты модулей для игровых ПК и рабочих станций. Проверяйте тип и частоту с материнской платой.",
+      "seoTitle": "Купить оперативную память DDR4 и DDR5 в Москве",
+      "seoDescription": "Оперативная память DDR4 и DDR5: объём, частота, число модулей, форм-фактор. Комплекты для игровых сборок и рабочих станций.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "type",
+          "label": "Тип DDR",
+          "type": "enum"
+        },
+        {
+          "key": "capacity",
+          "label": "Объём, ГБ",
+          "type": "range",
+          "unit": "ГБ"
+        },
+        {
+          "key": "frequency",
+          "label": "Частота, МГц",
+          "type": "range",
+          "unit": "МГц"
+        },
+        {
+          "key": "modules",
+          "label": "Количество модулей",
+          "type": "enum"
+        },
+        {
+          "key": "formFactor",
+          "label": "Форм-фактор",
+          "type": "enum"
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "path": "/storage",
+      "name": "SSD и HDD",
+      "short": "SSD и HDD",
+      "group": "components",
+      "image": "/img/ssd.webp",
+      "h1": "SSD и HDD накопители",
+      "description": "NVMe-диски, SATA SSD и жёсткие диски для системы, игр и архивов.",
+      "seoTitle": "Купить SSD и HDD в Москве — NVMe, SATA, форм-факторы",
+      "seoDescription": "Накопители SSD M.2 NVMe, SATA и HDD: объём, интерфейс, скорость чтения и записи. Подбор под материнскую плату.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "type",
+          "label": "Тип",
+          "type": "enum"
+        },
+        {
+          "key": "capacity",
+          "label": "Объём, ГБ",
+          "type": "range",
+          "unit": "ГБ"
+        },
+        {
+          "key": "interface",
+          "label": "Интерфейс",
+          "type": "enum"
+        },
+        {
+          "key": "formFactor",
+          "label": "Форм-фактор",
+          "type": "enum"
+        },
+        {
+          "key": "read",
+          "label": "Скорость чтения, МБ/с",
+          "type": "range",
+          "unit": "МБ/с"
+        },
+        {
+          "key": "write",
+          "label": "Скорость записи, МБ/с",
+          "type": "range",
+          "unit": "МБ/с"
+        }
+      ]
+    },
+    {
+      "id": "psu",
+      "path": "/psu",
+      "name": "Блоки питания",
+      "short": "Блоки питания",
+      "group": "components",
+      "image": "/img/psu.webp",
+      "h1": "Блоки питания для ПК",
+      "description": "Модульные БП с сертификацией 80 PLUS и современными разъёмами 12V-2x6.",
+      "seoTitle": "Купить блок питания для ПК в Москве — 80 PLUS Gold",
+      "seoDescription": "Блоки питания 550–1200 Вт: мощность, сертификат 80 PLUS, модульность, разъёмы PCIe 5.1. Расчёт мощности в конфигураторе.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "wattage",
+          "label": "Мощность, Вт",
+          "type": "range",
+          "unit": "Вт"
+        },
+        {
+          "key": "certification",
+          "label": "Сертификат",
+          "type": "enum"
+        },
+        {
+          "key": "modular",
+          "label": "Модульность",
+          "type": "enum"
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "path": "/cases",
+      "name": "Корпуса",
+      "short": "Корпуса",
+      "group": "components",
+      "image": "/img/case.webp",
+      "h1": "Корпуса для компьютера",
+      "description": "Корпуса с продуманной вентиляцией, поддержкой длинных видеокарт и высоких башенных кулеров.",
+      "seoTitle": "Купить корпус для ПК в Москве — ATX, mATX, ITX",
+      "seoDescription": "Компьютерные корпуса: форм-фактор, максимальная длина видеокарты и высота кулера. Проверка габаритов в конфигураторе.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "type",
+          "label": "Тип",
+          "type": "enum"
+        },
+        {
+          "key": "maxGpuLength",
+          "label": "Длина видеокарты, мм",
+          "type": "range",
+          "unit": "мм"
+        },
+        {
+          "key": "maxCoolerHeight",
+          "label": "Высота кулера, мм",
+          "type": "range",
+          "unit": "мм"
+        }
+      ]
+    },
+    {
+      "id": "cooling",
+      "path": "/cooling",
+      "name": "Системы охлаждения",
+      "short": "Охлаждение",
+      "group": "components",
+      "image": "/img/cooling.webp",
+      "h1": "Системы охлаждения и вентиляторы",
+      "description": "Башенные кулеры, СЖО и дополнительные вентиляторы для тихой и стабильной работы.",
+      "seoTitle": "Купить кулер для процессора и СЖО в Москве",
+      "seoDescription": "Башенные кулеры, системы жидкостного охлаждения и вентиляторы: сокеты, высота, рассеиваемая мощность.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "type",
+          "label": "Тип",
+          "type": "enum"
+        },
+        {
+          "key": "socket",
+          "label": "Сокет",
+          "type": "enum"
+        },
+        {
+          "key": "height",
+          "label": "Высота, мм",
+          "type": "range",
+          "unit": "мм"
+        },
+        {
+          "key": "tdp",
+          "label": "Рассеивание, Вт",
+          "type": "range",
+          "unit": "Вт"
+        }
+      ]
+    },
+    {
+      "id": "laptop",
+      "path": "/laptops",
+      "name": "Ноутбуки",
+      "short": "Ноутбуки",
+      "group": "devices",
+      "image": "/img/laptop.webp",
+      "h1": "Ноутбуки для работы, учёбы и игр",
+      "description": "Подобраные модели с актуальными процессорами, качественными экранами и запасом производительности.",
+      "seoTitle": "Купить ноутбук в Москве — для работы, игр и учёбы",
+      "seoDescription": "Ноутбуки для работы и игр: диагональ, процессор, видеокарта, объём памяти. Гарантия, самовывоз и доставка.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "cpu",
+          "label": "Процессор",
+          "type": "enum"
+        },
+        {
+          "key": "gpu",
+          "label": "Видеокарта",
+          "type": "enum"
+        },
+        {
+          "key": "ram",
+          "label": "Оперативная память",
+          "type": "enum"
+        },
+        {
+          "key": "diagonal",
+          "label": "Диагональ, дюйм",
+          "type": "range",
+          "unit": "\""
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "path": "/monitors",
+      "name": "Мониторы",
+      "short": "Мониторы",
+      "group": "devices",
+      "image": "/img/monitor.webp",
+      "h1": "Мониторы для игр и работы",
+      "description": "IPS, VA и OLED-матрицы с высокой частотой обновления и точной цветопередачей.",
+      "seoTitle": "Купить монитор в Москве — IPS, OLED, 144 Гц и 4K",
+      "seoDescription": "Мониторы: диагональ, разрешение, частота обновления, тип матрицы и время отклика. Подбор под задачи и видеокарту.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "diagonal",
+          "label": "Диагональ, дюйм",
+          "type": "range",
+          "unit": "\""
+        },
+        {
+          "key": "resolution",
+          "label": "Разрешение",
+          "type": "enum"
+        },
+        {
+          "key": "refresh",
+          "label": "Частота, Гц",
+          "type": "range",
+          "unit": "Гц"
+        },
+        {
+          "key": "matrix",
+          "label": "Тип матрицы",
+          "type": "enum"
+        },
+        {
+          "key": "response",
+          "label": "Отклик, мс",
+          "type": "range",
+          "unit": "мс"
+        },
+        {
+          "key": "aspect",
+          "label": "Соотношение сторон",
+          "type": "enum"
+        }
+      ]
+    },
+    {
+      "id": "peripherals",
+      "path": "/peripherals",
+      "name": "Периферия",
+      "short": "Периферия",
+      "group": "devices",
+      "image": "/img/peripherals.webp",
+      "h1": "Периферия и аксессуары",
+      "description": "Клавиатуры, мыши, гарнитуры и аксессуары для рабочего места.",
+      "seoTitle": "Купить периферию для ПК в Москве — клавиатуры, мыши, гарнитуры",
+      "seoDescription": "Клавиатуры, мыши, гарнитуры, коврики и хабы. Комплектация рабочих мест и корпоративные поставки.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "type",
+          "label": "Тип устройства",
+          "type": "enum"
+        },
+        {
+          "key": "connection",
+          "label": "Подключение",
+          "type": "enum"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "path": "/network",
+      "name": "Сетевое оборудование",
+      "short": "Сетевое оборудование",
+      "group": "devices",
+      "image": "/img/network.webp",
+      "h1": "Сетевое оборудование",
+      "description": "Коммутаторы, маршрутизаторы и точки доступа для дома и офиса.",
+      "seoTitle": "Купить сетевое оборудование в Москве — коммутаторы и роутеры",
+      "seoDescription": "Сетевое оборудование для офиса и дома: коммутаторы, роутеры, точки доступа. Поставки партиями для организаций.",
+      "filters": [
+        {
+          "key": "brand",
+          "label": "Производитель",
+          "type": "enum"
+        },
+        {
+          "key": "type",
+          "label": "Тип",
+          "type": "enum"
+        },
+        {
+          "key": "ports",
+          "label": "Количество портов",
+          "type": "range",
+          "unit": ""
+        },
+        {
+          "key": "speed",
+          "label": "Скорость",
+          "type": "enum"
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "p0001",
+      "slug": "grafit-office-s1-p0001",
+      "sku": "GF-10007",
+      "name": "ГРАФИТ Office S1",
+      "brand": "Intel",
+      "category": "pc",
+      "sub": "Офисный",
+      "price": 42900,
+      "oldPrice": 46900,
+      "purchasePrice": 33891,
+      "image": "/img/pc-office.webp",
+      "gallery": null,
+      "stock": 12,
+      "availability": {
+        "state": "in_stock",
+        "qty": 12,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": true,
+      "warrantyMonths": 24,
+      "shortSpecs": [
+        "Intel Core i3-14100",
+        "Intel UHD 730",
+        "16 ГБ DDR4",
+        "512 ГБ SSD"
+      ],
+      "attrs": {
+        "sub": "Офисный",
+        "brand": "Intel",
+        "cpu": "Intel Core i3-14100",
+        "gpu": "Intel UHD 730",
+        "ram": "16 ГБ DDR4",
+        "storage": "512 ГБ SSD",
+        "psu": "450 Вт"
+      },
+      "compat": {},
+      "description": "Компактный и тихий компьютер для офисных задач, 1С, браузера и работы с документами. Собран на проверенной платформе, проходит 6-часовой стресс-тест.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0002",
+      "slug": "grafit-office-pro-m2-p0002",
+      "sku": "GF-10014",
+      "name": "ГРАФИТ Office Pro M2",
+      "brand": "AMD",
+      "category": "pc",
+      "sub": "Офисный",
+      "price": 57900,
+      "oldPrice": null,
+      "purchasePrice": 45162,
+      "image": "/img/pc-gaming.webp",
+      "gallery": null,
+      "stock": 8,
+      "availability": {
+        "state": "in_stock",
+        "qty": 8,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 24,
+      "shortSpecs": [
+        "AMD Ryzen 5 5600G",
+        "Radeon Vega 7",
+        "16 ГБ DDR4",
+        "1 ТБ SSD"
+      ],
+      "attrs": {
+        "sub": "Офисный",
+        "brand": "AMD",
+        "cpu": "AMD Ryzen 5 5600G",
+        "gpu": "Radeon Vega 7",
+        "ram": "16 ГБ DDR4",
+        "storage": "1 ТБ SSD",
+        "psu": "500 Вт"
+      },
+      "compat": {},
+      "description": "Универсальный системный блок для офиса и дома с запасом по производительности и быстрым NVMe-накопителем.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0003",
+      "slug": "grafit-home-h5-p0003",
+      "sku": "GF-10021",
+      "name": "ГРАФИТ Home H5",
+      "brand": "Intel",
+      "category": "pc",
+      "sub": "Домашний",
+      "price": 74900,
+      "oldPrice": 79900,
+      "purchasePrice": 56924,
+      "image": "/img/pc-gaming.webp",
+      "gallery": null,
+      "stock": 6,
+      "availability": {
+        "state": "in_stock",
+        "qty": 6,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": true,
+      "warrantyMonths": 24,
+      "shortSpecs": [
+        "Intel Core i5-14400F",
+        "GeForce RTX 4060 8 ГБ",
+        "16 ГБ DDR5",
+        "1 ТБ SSD"
+      ],
+      "attrs": {
+        "sub": "Домашний",
+        "brand": "Intel",
+        "cpu": "Intel Core i5-14400F",
+        "gpu": "GeForce RTX 4060 8 ГБ",
+        "ram": "16 ГБ DDR5",
+        "storage": "1 ТБ SSD",
+        "psu": "650 Вт"
+      },
+      "compat": {},
+      "description": "Домашний компьютер для игр в Full HD, учёбы и мультимедиа. Тихая система охлаждения и аккуратная укладка кабелей.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0004",
+      "slug": "grafit-game-g72-p0004",
+      "sku": "GF-10028",
+      "name": "ГРАФИТ Game G72",
+      "brand": "AMD",
+      "category": "pc",
+      "sub": "Игровой",
+      "price": 129900,
+      "oldPrice": 139900,
+      "purchasePrice": 98724,
+      "image": "/img/pc-gaming.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": true,
+      "isPopular": true,
+      "isSale": true,
+      "warrantyMonths": 36,
+      "shortSpecs": [
+        "AMD Ryzen 7 7800X3D",
+        "GeForce RTX 4070 Super 12 ГБ",
+        "32 ГБ DDR5",
+        "1 ТБ SSD"
+      ],
+      "attrs": {
+        "sub": "Игровой",
+        "brand": "AMD",
+        "cpu": "AMD Ryzen 7 7800X3D",
+        "gpu": "GeForce RTX 4070 Super 12 ГБ",
+        "ram": "32 ГБ DDR5",
+        "storage": "1 ТБ SSD",
+        "psu": "750 Вт"
+      },
+      "compat": {},
+      "description": "Игровая сборка на базе Ryzen 7 7800X3D и RTX 4070 Super. Стабильные 144+ FPS в 1440p, продуктивный корпус с сетчатой передней панелью.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0005",
+      "slug": "grafit-game-g94-p0005",
+      "sku": "GF-10035",
+      "name": "ГРАФИТ Game G94",
+      "brand": "Intel",
+      "category": "pc",
+      "sub": "Игровой",
+      "price": 189900,
+      "oldPrice": null,
+      "purchasePrice": 144324,
+      "image": "/img/hero-pc.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": false,
+      "warrantyMonths": 36,
+      "shortSpecs": [
+        "Intel Core i7-14700KF",
+        "GeForce RTX 4080 Super 16 ГБ",
+        "32 ГБ DDR5",
+        "2 ТБ SSD"
+      ],
+      "attrs": {
+        "sub": "Игровой",
+        "brand": "Intel",
+        "cpu": "Intel Core i7-14700KF",
+        "gpu": "GeForce RTX 4080 Super 16 ГБ",
+        "ram": "32 ГБ DDR5",
+        "storage": "2 ТБ SSD",
+        "psu": "1000 Вт"
+      },
+      "compat": {},
+      "description": "Флагманская игровая система для 4K-гейминга и стриминга. Жидкостное охлаждение 360 мм и запас по мощности блока питания.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0006",
+      "slug": "grafit-studio-v8-p0006",
+      "sku": "GF-10042",
+      "name": "ГРАФИТ Studio V8",
+      "brand": "Intel",
+      "category": "pc",
+      "sub": "Для работы с графикой",
+      "price": 164900,
+      "oldPrice": null,
+      "purchasePrice": 125324,
+      "image": "/img/pc-workstation.webp",
+      "gallery": null,
+      "stock": 2,
+      "availability": {
+        "state": "in_stock",
+        "qty": 2,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 36,
+      "shortSpecs": [
+        "Intel Core i9-14900K",
+        "GeForce RTX 4070 Ti Super 16 ГБ",
+        "64 ГБ DDR5",
+        "2 ТБ SSD"
+      ],
+      "attrs": {
+        "sub": "Для работы с графикой",
+        "brand": "Intel",
+        "cpu": "Intel Core i9-14900K",
+        "gpu": "GeForce RTX 4070 Ti Super 16 ГБ",
+        "ram": "64 ГБ DDR5",
+        "storage": "2 ТБ SSD",
+        "psu": "1000 Вт"
+      },
+      "compat": {},
+      "description": "Система для монтажа видео, 3D и работы с графикой: 24 ядра, 64 ГБ памяти и быстрый NVMe-диск под кэш и медиатеку.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0007",
+      "slug": "grafit-workstation-w12-p0007",
+      "sku": "GF-10049",
+      "name": "ГРАФИТ Workstation W12",
+      "brand": "AMD",
+      "category": "pc",
+      "sub": "Рабочая станция",
+      "price": 249900,
+      "oldPrice": null,
+      "purchasePrice": 189924,
+      "image": "/img/pc-workstation.webp",
+      "gallery": null,
+      "stock": 0,
+      "availability": {
+        "state": "order",
+        "qty": 0,
+        "supplierConfirmed": true,
+        "leadDays": 7
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 36,
+      "shortSpecs": [
+        "AMD Ryzen 9 7950X",
+        "GeForce RTX 4080 Super 16 ГБ",
+        "128 ГБ DDR5",
+        "2 ТБ SSD + 4 ТБ HDD"
+      ],
+      "attrs": {
+        "sub": "Рабочая станция",
+        "brand": "AMD",
+        "cpu": "AMD Ryzen 9 7950X",
+        "gpu": "GeForce RTX 4080 Super 16 ГБ",
+        "ram": "128 ГБ DDR5",
+        "storage": "2 ТБ SSD + 4 ТБ HDD",
+        "psu": "1200 Вт"
+      },
+      "compat": {},
+      "description": "Рабочая станция для рендеринга, CAD и вычислений. Конфигурация согласуется с заказчиком, возможна замена на профессиональную видеокарту.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0008",
+      "slug": "grafit-workstation-w4-p0008",
+      "sku": "GF-10056",
+      "name": "ГРАФИТ Workstation W4",
+      "brand": "Intel",
+      "category": "pc",
+      "sub": "Рабочая станция",
+      "price": 119900,
+      "oldPrice": null,
+      "purchasePrice": 91124,
+      "image": "/img/pc-office.webp",
+      "gallery": null,
+      "stock": 5,
+      "availability": {
+        "state": "in_stock",
+        "qty": 5,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 36,
+      "shortSpecs": [
+        "Intel Core i7-14700",
+        "Intel UHD 770",
+        "64 ГБ DDR5",
+        "1 ТБ SSD"
+      ],
+      "attrs": {
+        "sub": "Рабочая станция",
+        "brand": "Intel",
+        "cpu": "Intel Core i7-14700",
+        "gpu": "Intel UHD 770",
+        "ram": "64 ГБ DDR5",
+        "storage": "1 ТБ SSD",
+        "psu": "750 Вт"
+      },
+      "compat": {},
+      "description": "Надёжная станция для инженерных и аналитических задач с упором на стабильность и тишину.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0009",
+      "slug": "intel-core-i3-14100-p0009",
+      "sku": "GF-10063",
+      "name": "Intel Core i3-14100",
+      "brand": "Intel",
+      "category": "cpu",
+      "sub": "",
+      "price": 14900,
+      "oldPrice": null,
+      "purchasePrice": 11324,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 18,
+      "availability": {
+        "state": "in_stock",
+        "qty": 18,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 24,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "4 ядер / 8 потоков",
+        "LGA1700",
+        "3.5 ГГц",
+        "Кэш 12 МБ"
+      ],
+      "attrs": {
+        "brand": "Intel",
+        "socket": "LGA1700",
+        "cores": 4,
+        "threads": 8,
+        "frequency": 3.5,
+        "cache": 12,
+        "graphics": "Да",
+        "tdp": 60,
+        "ramType": "DDR4 / DDR5"
+      },
+      "compat": {
+        "socket": "LGA1700",
+        "ramType": "DDR5",
+        "ramTypeAlt": "DDR4 / DDR5",
+        "tdp": 60,
+        "chipsetSupport": [
+          "B760",
+          "Z790",
+          "H610"
+        ]
+      },
+      "description": "Процессор Intel Core i3-14100 для платформы LGA1700. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0010",
+      "slug": "intel-core-i5-14400f-p0010",
+      "sku": "GF-10070",
+      "name": "Intel Core i5-14400F",
+      "brand": "Intel",
+      "category": "cpu",
+      "sub": "",
+      "price": 22900,
+      "oldPrice": null,
+      "purchasePrice": 17404,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 14,
+      "availability": {
+        "state": "in_stock",
+        "qty": 14,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 27,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "10 ядер / 16 потоков",
+        "LGA1700",
+        "2.5 ГГц",
+        "Кэш 20 МБ"
+      ],
+      "attrs": {
+        "brand": "Intel",
+        "socket": "LGA1700",
+        "cores": 10,
+        "threads": 16,
+        "frequency": 2.5,
+        "cache": 20,
+        "graphics": "Нет",
+        "tdp": 65,
+        "ramType": "DDR4 / DDR5"
+      },
+      "compat": {
+        "socket": "LGA1700",
+        "ramType": "DDR5",
+        "ramTypeAlt": "DDR4 / DDR5",
+        "tdp": 65,
+        "chipsetSupport": [
+          "B760",
+          "Z790",
+          "H610"
+        ]
+      },
+      "description": "Процессор Intel Core i5-14400F для платформы LGA1700. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0011",
+      "slug": "intel-core-i5-14600kf-p0011",
+      "sku": "GF-10077",
+      "name": "Intel Core i5-14600KF",
+      "brand": "Intel",
+      "category": "cpu",
+      "sub": "",
+      "price": 32900,
+      "oldPrice": null,
+      "purchasePrice": 25004,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 9,
+      "availability": {
+        "state": "in_stock",
+        "qty": 9,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 30,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "14 ядер / 20 потоков",
+        "LGA1700",
+        "3.5 ГГц",
+        "Кэш 24 МБ"
+      ],
+      "attrs": {
+        "brand": "Intel",
+        "socket": "LGA1700",
+        "cores": 14,
+        "threads": 20,
+        "frequency": 3.5,
+        "cache": 24,
+        "graphics": "Нет",
+        "tdp": 125,
+        "ramType": "DDR4 / DDR5"
+      },
+      "compat": {
+        "socket": "LGA1700",
+        "ramType": "DDR5",
+        "ramTypeAlt": "DDR4 / DDR5",
+        "tdp": 125,
+        "chipsetSupport": [
+          "B760",
+          "Z790",
+          "H610"
+        ]
+      },
+      "description": "Процессор Intel Core i5-14600KF для платформы LGA1700. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0012",
+      "slug": "intel-core-i7-14700kf-p0012",
+      "sku": "GF-10084",
+      "name": "Intel Core i7-14700KF",
+      "brand": "Intel",
+      "category": "cpu",
+      "sub": "",
+      "price": 44900,
+      "oldPrice": null,
+      "purchasePrice": 34124,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 6,
+      "availability": {
+        "state": "in_stock",
+        "qty": 6,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 33,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "20 ядер / 28 потоков",
+        "LGA1700",
+        "3.4 ГГц",
+        "Кэш 33 МБ"
+      ],
+      "attrs": {
+        "brand": "Intel",
+        "socket": "LGA1700",
+        "cores": 20,
+        "threads": 28,
+        "frequency": 3.4,
+        "cache": 33,
+        "graphics": "Нет",
+        "tdp": 125,
+        "ramType": "DDR4 / DDR5"
+      },
+      "compat": {
+        "socket": "LGA1700",
+        "ramType": "DDR5",
+        "ramTypeAlt": "DDR4 / DDR5",
+        "tdp": 125,
+        "chipsetSupport": [
+          "B760",
+          "Z790",
+          "H610"
+        ]
+      },
+      "description": "Процессор Intel Core i7-14700KF для платформы LGA1700. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0013",
+      "slug": "intel-core-i9-14900k-p0013",
+      "sku": "GF-10091",
+      "name": "Intel Core i9-14900K",
+      "brand": "Intel",
+      "category": "cpu",
+      "sub": "",
+      "price": 59900,
+      "oldPrice": 64900,
+      "purchasePrice": 45524,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 36,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": true,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "24 ядер / 32 потоков",
+        "LGA1700",
+        "3.2 ГГц",
+        "Кэш 36 МБ"
+      ],
+      "attrs": {
+        "brand": "Intel",
+        "socket": "LGA1700",
+        "cores": 24,
+        "threads": 32,
+        "frequency": 3.2,
+        "cache": 36,
+        "graphics": "Да",
+        "tdp": 125,
+        "ramType": "DDR4 / DDR5"
+      },
+      "compat": {
+        "socket": "LGA1700",
+        "ramType": "DDR5",
+        "ramTypeAlt": "DDR4 / DDR5",
+        "tdp": 125,
+        "chipsetSupport": [
+          "B760",
+          "Z790",
+          "H610"
+        ]
+      },
+      "description": "Процессор Intel Core i9-14900K для платформы LGA1700. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0014",
+      "slug": "intel-core-ultra-7-265k-p0014",
+      "sku": "GF-10098",
+      "name": "Intel Core Ultra 7 265K",
+      "brand": "Intel",
+      "category": "cpu",
+      "sub": "",
+      "price": 48900,
+      "oldPrice": null,
+      "purchasePrice": 37164,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 39,
+      "isNew": true,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "20 ядер / 20 потоков",
+        "LGA1851",
+        "3.9 ГГц",
+        "Кэш 30 МБ"
+      ],
+      "attrs": {
+        "brand": "Intel",
+        "socket": "LGA1851",
+        "cores": 20,
+        "threads": 20,
+        "frequency": 3.9,
+        "cache": 30,
+        "graphics": "Да",
+        "tdp": 125,
+        "ramType": "DDR5"
+      },
+      "compat": {
+        "socket": "LGA1851",
+        "ramType": "DDR5",
+        "ramTypeAlt": "DDR5",
+        "tdp": 125,
+        "chipsetSupport": [
+          "Z890",
+          "B860"
+        ]
+      },
+      "description": "Процессор Intel Core Ultra 7 265K для платформы LGA1851. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0015",
+      "slug": "amd-ryzen-5-5600g-p0015",
+      "sku": "GF-10105",
+      "name": "AMD Ryzen 5 5600G",
+      "brand": "AMD",
+      "category": "cpu",
+      "sub": "",
+      "price": 13900,
+      "oldPrice": null,
+      "purchasePrice": 10564,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 11,
+      "availability": {
+        "state": "in_stock",
+        "qty": 11,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 42,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "6 ядер / 12 потоков",
+        "AM4",
+        "3.9 ГГц",
+        "Кэш 16 МБ"
+      ],
+      "attrs": {
+        "brand": "AMD",
+        "socket": "AM4",
+        "cores": 6,
+        "threads": 12,
+        "frequency": 3.9,
+        "cache": 16,
+        "graphics": "Да",
+        "tdp": 65,
+        "ramType": "DDR4"
+      },
+      "compat": {
+        "socket": "AM4",
+        "ramType": "DDR4",
+        "ramTypeAlt": "DDR4",
+        "tdp": 65,
+        "chipsetSupport": [
+          "B550",
+          "X570"
+        ]
+      },
+      "description": "Процессор AMD Ryzen 5 5600G для платформы AM4. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0016",
+      "slug": "amd-ryzen-5-7600x-p0016",
+      "sku": "GF-10112",
+      "name": "AMD Ryzen 5 7600X",
+      "brand": "AMD",
+      "category": "cpu",
+      "sub": "",
+      "price": 24900,
+      "oldPrice": null,
+      "purchasePrice": 18924,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 7,
+      "availability": {
+        "state": "in_stock",
+        "qty": 7,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 45,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "6 ядер / 12 потоков",
+        "AM5",
+        "4.7 ГГц",
+        "Кэш 32 МБ"
+      ],
+      "attrs": {
+        "brand": "AMD",
+        "socket": "AM5",
+        "cores": 6,
+        "threads": 12,
+        "frequency": 4.7,
+        "cache": 32,
+        "graphics": "Да",
+        "tdp": 105,
+        "ramType": "DDR5"
+      },
+      "compat": {
+        "socket": "AM5",
+        "ramType": "DDR5",
+        "ramTypeAlt": "DDR5",
+        "tdp": 105,
+        "chipsetSupport": [
+          "B650",
+          "X670",
+          "B850"
+        ]
+      },
+      "description": "Процессор AMD Ryzen 5 7600X для платформы AM5. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0017",
+      "slug": "amd-ryzen-7-7800x3d-p0017",
+      "sku": "GF-10119",
+      "name": "AMD Ryzen 7 7800X3D",
+      "brand": "AMD",
+      "category": "cpu",
+      "sub": "",
+      "price": 41900,
+      "oldPrice": 44900,
+      "purchasePrice": 31844,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 5,
+      "availability": {
+        "state": "in_stock",
+        "qty": 5,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 48,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": true,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "8 ядер / 16 потоков",
+        "AM5",
+        "4.2 ГГц",
+        "Кэш 96 МБ"
+      ],
+      "attrs": {
+        "brand": "AMD",
+        "socket": "AM5",
+        "cores": 8,
+        "threads": 16,
+        "frequency": 4.2,
+        "cache": 96,
+        "graphics": "Да",
+        "tdp": 120,
+        "ramType": "DDR5"
+      },
+      "compat": {
+        "socket": "AM5",
+        "ramType": "DDR5",
+        "ramTypeAlt": "DDR5",
+        "tdp": 120,
+        "chipsetSupport": [
+          "B650",
+          "X670",
+          "B850"
+        ]
+      },
+      "description": "Процессор AMD Ryzen 7 7800X3D для платформы AM5. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0018",
+      "slug": "amd-ryzen-9-7950x-p0018",
+      "sku": "GF-10126",
+      "name": "AMD Ryzen 9 7950X",
+      "brand": "AMD",
+      "category": "cpu",
+      "sub": "",
+      "price": 56900,
+      "oldPrice": null,
+      "purchasePrice": 43244,
+      "image": "/img/cpu.webp",
+      "gallery": null,
+      "stock": 2,
+      "availability": {
+        "state": "in_stock",
+        "qty": 2,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.8,
+      "reviewsCount": 51,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "16 ядер / 32 потоков",
+        "AM5",
+        "4.5 ГГц",
+        "Кэш 64 МБ"
+      ],
+      "attrs": {
+        "brand": "AMD",
+        "socket": "AM5",
+        "cores": 16,
+        "threads": 32,
+        "frequency": 4.5,
+        "cache": 64,
+        "graphics": "Да",
+        "tdp": 170,
+        "ramType": "DDR5"
+      },
+      "compat": {
+        "socket": "AM5",
+        "ramType": "DDR5",
+        "ramTypeAlt": "DDR5",
+        "tdp": 170,
+        "chipsetSupport": [
+          "B650",
+          "X670",
+          "B850"
+        ]
+      },
+      "description": "Процессор AMD Ryzen 9 7950X для платформы AM5. Подходит для сборок соответствующего класса; совместимость с материнской платой и охлаждением проверяется в конфигураторе ГРАФИТ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0019",
+      "slug": "geforce-rtx-4060-8-gb-palit-p0019",
+      "sku": "GF-10133",
+      "name": "GeForce RTX 4060 8 ГБ PALIT",
+      "brand": "NVIDIA",
+      "category": "gpu",
+      "sub": "",
+      "price": 29900,
+      "oldPrice": null,
+      "purchasePrice": 22724,
+      "image": "/img/gpu.webp",
+      "gallery": null,
+      "stock": 9,
+      "availability": {
+        "state": "in_stock",
+        "qty": 9,
+        "supplierConfirmed": false,
+        "leadDays": 6
+      },
+      "rating": 4.8,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "8 ГБ GDDR6",
+        "245 мм",
+        "TDP 115 Вт"
+      ],
+      "attrs": {
+        "brand": "NVIDIA",
+        "gpu": "RTX 4060",
+        "vram": 8,
+        "memoryType": "GDDR6",
+        "frequency": 2490,
+        "length": 245,
+        "interface": "PCIe 4.0 x8",
+        "tdp": 115,
+        "connectors": "8-pin"
+      },
+      "compat": {
+        "vram": 8,
+        "length": 245,
+        "tdp": 115,
+        "connectors": "8-pin"
+      },
+      "description": "Видеокарта GeForce RTX 4060 8 ГБ PALIT. Перед покупкой проверьте длину 245 мм и запас мощности блока питания — конфигуратор сделает это автоматически.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0020",
+      "slug": "geforce-rtx-4060-ti-16-gb-gigabyte-p0020",
+      "sku": "GF-10140",
+      "name": "GeForce RTX 4060 Ti 16 ГБ GIGABYTE",
+      "brand": "NVIDIA",
+      "category": "gpu",
+      "sub": "",
+      "price": 44900,
+      "oldPrice": 48900,
+      "purchasePrice": 34124,
+      "image": "/img/gpu.webp",
+      "gallery": null,
+      "stock": 6,
+      "availability": {
+        "state": "in_stock",
+        "qty": 6,
+        "supplierConfirmed": false,
+        "leadDays": 6
+      },
+      "rating": 4.8,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": true,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "16 ГБ GDDR6",
+        "280 мм",
+        "TDP 165 Вт"
+      ],
+      "attrs": {
+        "brand": "NVIDIA",
+        "gpu": "RTX 4060 Ti",
+        "vram": 16,
+        "memoryType": "GDDR6",
+        "frequency": 2580,
+        "length": 280,
+        "interface": "PCIe 4.0 x8",
+        "tdp": 165,
+        "connectors": "8-pin"
+      },
+      "compat": {
+        "vram": 16,
+        "length": 280,
+        "tdp": 165,
+        "connectors": "8-pin"
+      },
+      "description": "Видеокарта GeForce RTX 4060 Ti 16 ГБ GIGABYTE. Перед покупкой проверьте длину 280 мм и запас мощности блока питания — конфигуратор сделает это автоматически.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0021",
+      "slug": "geforce-rtx-4070-super-12-gb-asus-p0021",
+      "sku": "GF-10147",
+      "name": "GeForce RTX 4070 Super 12 ГБ ASUS",
+      "brand": "NVIDIA",
+      "category": "gpu",
+      "sub": "",
+      "price": 69900,
+      "oldPrice": 74900,
+      "purchasePrice": 53124,
+      "image": "/img/gpu.webp",
+      "gallery": null,
+      "stock": 5,
+      "availability": {
+        "state": "in_stock",
+        "qty": 5,
+        "supplierConfirmed": false,
+        "leadDays": 6
+      },
+      "rating": 4.8,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": true,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "12 ГБ GDDR6X",
+        "300 мм",
+        "TDP 220 Вт"
+      ],
+      "attrs": {
+        "brand": "NVIDIA",
+        "gpu": "RTX 4070 Super",
+        "vram": 12,
+        "memoryType": "GDDR6X",
+        "frequency": 2520,
+        "length": 300,
+        "interface": "PCIe 4.0 x16",
+        "tdp": 220,
+        "connectors": "8-pin"
+      },
+      "compat": {
+        "vram": 12,
+        "length": 300,
+        "tdp": 220,
+        "connectors": "8-pin"
+      },
+      "description": "Видеокарта GeForce RTX 4070 Super 12 ГБ ASUS. Перед покупкой проверьте длину 300 мм и запас мощности блока питания — конфигуратор сделает это автоматически.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0022",
+      "slug": "geforce-rtx-4070-ti-super-16-gb-msi-p0022",
+      "sku": "GF-10154",
+      "name": "GeForce RTX 4070 Ti Super 16 ГБ MSI",
+      "brand": "NVIDIA",
+      "category": "gpu",
+      "sub": "",
+      "price": 94900,
+      "oldPrice": null,
+      "purchasePrice": 72124,
+      "image": "/img/gpu.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 6
+      },
+      "rating": 4.8,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "16 ГБ GDDR6X",
+        "337 мм",
+        "TDP 285 Вт"
+      ],
+      "attrs": {
+        "brand": "NVIDIA",
+        "gpu": "RTX 4070 Ti Super",
+        "vram": 16,
+        "memoryType": "GDDR6X",
+        "frequency": 2640,
+        "length": 337,
+        "interface": "PCIe 4.0 x16",
+        "tdp": 285,
+        "connectors": "12V-2x6 / 3×8-pin"
+      },
+      "compat": {
+        "vram": 16,
+        "length": 337,
+        "tdp": 285,
+        "connectors": "12V-2x6"
+      },
+      "description": "Видеокарта GeForce RTX 4070 Ti Super 16 ГБ MSI. Перед покупкой проверьте длину 337 мм и запас мощности блока питания — конфигуратор сделает это автоматически.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0023",
+      "slug": "geforce-rtx-4080-super-16-gb-gigabyte-p0023",
+      "sku": "GF-10161",
+      "name": "GeForce RTX 4080 Super 16 ГБ GIGABYTE",
+      "brand": "NVIDIA",
+      "category": "gpu",
+      "sub": "",
+      "price": 119900,
+      "oldPrice": null,
+      "purchasePrice": 91124,
+      "image": "/img/gpu.webp",
+      "gallery": null,
+      "stock": 2,
+      "availability": {
+        "state": "in_stock",
+        "qty": 2,
+        "supplierConfirmed": false,
+        "leadDays": 6
+      },
+      "rating": 4.8,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "16 ГБ GDDR6X",
+        "342 мм",
+        "TDP 320 Вт"
+      ],
+      "attrs": {
+        "brand": "NVIDIA",
+        "gpu": "RTX 4080 Super",
+        "vram": 16,
+        "memoryType": "GDDR6X",
+        "frequency": 2610,
+        "length": 342,
+        "interface": "PCIe 4.0 x16",
+        "tdp": 320,
+        "connectors": "12V-2x6 / 3×8-pin"
+      },
+      "compat": {
+        "vram": 16,
+        "length": 342,
+        "tdp": 320,
+        "connectors": "12V-2x6"
+      },
+      "description": "Видеокарта GeForce RTX 4080 Super 16 ГБ GIGABYTE. Перед покупкой проверьте длину 342 мм и запас мощности блока питания — конфигуратор сделает это автоматически.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0024",
+      "slug": "geforce-rtx-5070-12-gb-asus-p0024",
+      "sku": "GF-10168",
+      "name": "GeForce RTX 5070 12 ГБ ASUS",
+      "brand": "NVIDIA",
+      "category": "gpu",
+      "sub": "",
+      "price": 79900,
+      "oldPrice": null,
+      "purchasePrice": 60724,
+      "image": "/img/gpu.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 6
+      },
+      "rating": 4.8,
+      "reviewsCount": 12,
+      "isNew": true,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "12 ГБ GDDR7",
+        "305 мм",
+        "TDP 250 Вт"
+      ],
+      "attrs": {
+        "brand": "NVIDIA",
+        "gpu": "RTX 5070",
+        "vram": 12,
+        "memoryType": "GDDR7",
+        "frequency": 2580,
+        "length": 305,
+        "interface": "PCIe 5.0 x16",
+        "tdp": 250,
+        "connectors": "8-pin"
+      },
+      "compat": {
+        "vram": 12,
+        "length": 305,
+        "tdp": 250,
+        "connectors": "8-pin"
+      },
+      "description": "Видеокарта GeForce RTX 5070 12 ГБ ASUS. Перед покупкой проверьте длину 305 мм и запас мощности блока питания — конфигуратор сделает это автоматически.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0025",
+      "slug": "radeon-rx-7700-xt-12-gb-sapphire-p0025",
+      "sku": "GF-10175",
+      "name": "Radeon RX 7700 XT 12 ГБ Sapphire",
+      "brand": "AMD",
+      "category": "gpu",
+      "sub": "",
+      "price": 52900,
+      "oldPrice": null,
+      "purchasePrice": 40204,
+      "image": "/img/gpu.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 6
+      },
+      "rating": 4.8,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "12 ГБ GDDR6",
+        "320 мм",
+        "TDP 245 Вт"
+      ],
+      "attrs": {
+        "brand": "AMD",
+        "gpu": "RX 7700 XT",
+        "vram": 12,
+        "memoryType": "GDDR6",
+        "frequency": 2545,
+        "length": 320,
+        "interface": "PCIe 4.0 x16",
+        "tdp": 245,
+        "connectors": "8-pin"
+      },
+      "compat": {
+        "vram": 12,
+        "length": 320,
+        "tdp": 245,
+        "connectors": "8-pin"
+      },
+      "description": "Видеокарта Radeon RX 7700 XT 12 ГБ Sapphire. Перед покупкой проверьте длину 320 мм и запас мощности блока питания — конфигуратор сделает это автоматически.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0026",
+      "slug": "radeon-rx-7900-xtx-24-gb-powercolor-p0026",
+      "sku": "GF-10182",
+      "name": "Radeon RX 7900 XTX 24 ГБ PowerColor",
+      "brand": "AMD",
+      "category": "gpu",
+      "sub": "",
+      "price": 99900,
+      "oldPrice": null,
+      "purchasePrice": 75924,
+      "image": "/img/gpu.webp",
+      "gallery": null,
+      "stock": 0,
+      "availability": {
+        "state": "order",
+        "qty": 0,
+        "supplierConfirmed": true,
+        "leadDays": 6
+      },
+      "rating": 4.8,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "24 ГБ GDDR6",
+        "360 мм",
+        "TDP 355 Вт"
+      ],
+      "attrs": {
+        "brand": "AMD",
+        "gpu": "RX 7900 XTX",
+        "vram": 24,
+        "memoryType": "GDDR6",
+        "frequency": 2525,
+        "length": 360,
+        "interface": "PCIe 4.0 x16",
+        "tdp": 355,
+        "connectors": "12V-2x6 / 3×8-pin"
+      },
+      "compat": {
+        "vram": 24,
+        "length": 360,
+        "tdp": 355,
+        "connectors": "12V-2x6"
+      },
+      "description": "Видеокарта Radeon RX 7900 XTX 24 ГБ PowerColor. Перед покупкой проверьте длину 360 мм и запас мощности блока питания — конфигуратор сделает это автоматически.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0027",
+      "slug": "asus-prime-b760m-k-d4-p0027",
+      "sku": "GF-10189",
+      "name": "ASUS PRIME B760M-K D4",
+      "brand": "ASUS",
+      "category": "motherboard",
+      "sub": "",
+      "price": 16900,
+      "oldPrice": null,
+      "purchasePrice": 12844,
+      "image": "/img/motherboard.webp",
+      "gallery": null,
+      "stock": 10,
+      "availability": {
+        "state": "in_stock",
+        "qty": 10,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "LGA1700",
+        "B760",
+        "Micro-ATX",
+        "DDR4"
+      ],
+      "attrs": {
+        "brand": "ASUS",
+        "socket": "LGA1700",
+        "chipset": "B760",
+        "formFactor": "Micro-ATX",
+        "ramType": "DDR4",
+        "maxRam": 64,
+        "maxFreq": 5333,
+        "m2Slots": 3,
+        "bios": "UEFI 2025.08"
+      },
+      "compat": {
+        "socket": "LGA1700",
+        "chipset": "B760",
+        "formFactor": "Micro-ATX",
+        "ramType": "DDR4",
+        "maxRam": 64,
+        "maxFreq": 5333,
+        "biosSupport": [
+          "Intel 12–14 gen"
+        ]
+      },
+      "description": "Материнская плата ASUS PRIME B760M-K D4 (Micro-ATX) с поддержкой DDR4 до 64 ГБ. Проверка сокета, типа памяти и версии BIOS доступна в конфигураторе.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0028",
+      "slug": "msi-pro-b760-p-wifi-ddr5-p0028",
+      "sku": "GF-10196",
+      "name": "MSI PRO B760-P WIFI DDR5",
+      "brand": "MSI",
+      "category": "motherboard",
+      "sub": "",
+      "price": 21900,
+      "oldPrice": null,
+      "purchasePrice": 16644,
+      "image": "/img/motherboard.webp",
+      "gallery": null,
+      "stock": 7,
+      "availability": {
+        "state": "in_stock",
+        "qty": 7,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "LGA1700",
+        "B760",
+        "ATX",
+        "DDR5"
+      ],
+      "attrs": {
+        "brand": "MSI",
+        "socket": "LGA1700",
+        "chipset": "B760",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 128,
+        "maxFreq": 7000,
+        "m2Slots": 3,
+        "bios": "UEFI 2025.08"
+      },
+      "compat": {
+        "socket": "LGA1700",
+        "chipset": "B760",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 128,
+        "maxFreq": 7000,
+        "biosSupport": [
+          "Intel 12–14 gen"
+        ]
+      },
+      "description": "Материнская плата MSI PRO B760-P WIFI DDR5 (ATX) с поддержкой DDR5 до 128 ГБ. Проверка сокета, типа памяти и версии BIOS доступна в конфигураторе.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0029",
+      "slug": "gigabyte-z790-aorus-elite-ax-p0029",
+      "sku": "GF-10203",
+      "name": "GIGABYTE Z790 AORUS ELITE AX",
+      "brand": "GIGABYTE",
+      "category": "motherboard",
+      "sub": "",
+      "price": 32900,
+      "oldPrice": null,
+      "purchasePrice": 25004,
+      "image": "/img/motherboard.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "LGA1700",
+        "Z790",
+        "ATX",
+        "DDR5"
+      ],
+      "attrs": {
+        "brand": "GIGABYTE",
+        "socket": "LGA1700",
+        "chipset": "Z790",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 128,
+        "maxFreq": 7600,
+        "m2Slots": 3,
+        "bios": "UEFI 2025.08"
+      },
+      "compat": {
+        "socket": "LGA1700",
+        "chipset": "Z790",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 128,
+        "maxFreq": 7600,
+        "biosSupport": [
+          "Intel 12–14 gen"
+        ]
+      },
+      "description": "Материнская плата GIGABYTE Z790 AORUS ELITE AX (ATX) с поддержкой DDR5 до 128 ГБ. Проверка сокета, типа памяти и версии BIOS доступна в конфигураторе.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0030",
+      "slug": "asus-tuf-gaming-b650-plus-wifi-p0030",
+      "sku": "GF-10210",
+      "name": "ASUS TUF GAMING B650-PLUS WIFI",
+      "brand": "ASUS",
+      "category": "motherboard",
+      "sub": "",
+      "price": 25900,
+      "oldPrice": null,
+      "purchasePrice": 19684,
+      "image": "/img/motherboard.webp",
+      "gallery": null,
+      "stock": 6,
+      "availability": {
+        "state": "in_stock",
+        "qty": 6,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "AM5",
+        "B650",
+        "ATX",
+        "DDR5"
+      ],
+      "attrs": {
+        "brand": "ASUS",
+        "socket": "AM5",
+        "chipset": "B650",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 128,
+        "maxFreq": 6400,
+        "m2Slots": 3,
+        "bios": "UEFI 2025.08"
+      },
+      "compat": {
+        "socket": "AM5",
+        "chipset": "B650",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 128,
+        "maxFreq": 6400,
+        "biosSupport": [
+          "Ryzen 7000/9000"
+        ]
+      },
+      "description": "Материнская плата ASUS TUF GAMING B650-PLUS WIFI (ATX) с поддержкой DDR5 до 128 ГБ. Проверка сокета, типа памяти и версии BIOS доступна в конфигураторе.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0031",
+      "slug": "msi-mag-x670e-tomahawk-wifi-p0031",
+      "sku": "GF-10217",
+      "name": "MSI MAG X670E TOMAHAWK WIFI",
+      "brand": "MSI",
+      "category": "motherboard",
+      "sub": "",
+      "price": 39900,
+      "oldPrice": null,
+      "purchasePrice": 30324,
+      "image": "/img/motherboard.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "AM5",
+        "X670E",
+        "ATX",
+        "DDR5"
+      ],
+      "attrs": {
+        "brand": "MSI",
+        "socket": "AM5",
+        "chipset": "X670E",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 192,
+        "maxFreq": 6600,
+        "m2Slots": 3,
+        "bios": "UEFI 2025.08"
+      },
+      "compat": {
+        "socket": "AM5",
+        "chipset": "X670E",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 192,
+        "maxFreq": 6600,
+        "biosSupport": [
+          "Ryzen 7000/9000"
+        ]
+      },
+      "description": "Материнская плата MSI MAG X670E TOMAHAWK WIFI (ATX) с поддержкой DDR5 до 192 ГБ. Проверка сокета, типа памяти и версии BIOS доступна в конфигураторе.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0032",
+      "slug": "gigabyte-b550m-ds3h-p0032",
+      "sku": "GF-10224",
+      "name": "GIGABYTE B550M DS3H",
+      "brand": "GIGABYTE",
+      "category": "motherboard",
+      "sub": "",
+      "price": 11900,
+      "oldPrice": null,
+      "purchasePrice": 9044,
+      "image": "/img/motherboard.webp",
+      "gallery": null,
+      "stock": 8,
+      "availability": {
+        "state": "in_stock",
+        "qty": 8,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "AM4",
+        "B550",
+        "Micro-ATX",
+        "DDR4"
+      ],
+      "attrs": {
+        "brand": "GIGABYTE",
+        "socket": "AM4",
+        "chipset": "B550",
+        "formFactor": "Micro-ATX",
+        "ramType": "DDR4",
+        "maxRam": 128,
+        "maxFreq": 4733,
+        "m2Slots": 3,
+        "bios": "UEFI 2025.08"
+      },
+      "compat": {
+        "socket": "AM4",
+        "chipset": "B550",
+        "formFactor": "Micro-ATX",
+        "ramType": "DDR4",
+        "maxRam": 128,
+        "maxFreq": 4733,
+        "biosSupport": [
+          "Ryzen 5000"
+        ]
+      },
+      "description": "Материнская плата GIGABYTE B550M DS3H (Micro-ATX) с поддержкой DDR4 до 128 ГБ. Проверка сокета, типа памяти и версии BIOS доступна в конфигураторе.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0033",
+      "slug": "asrock-z890-pro-a-p0033",
+      "sku": "GF-10231",
+      "name": "ASRock Z890 Pro-A",
+      "brand": "ASRock",
+      "category": "motherboard",
+      "sub": "",
+      "price": 29900,
+      "oldPrice": null,
+      "purchasePrice": 22724,
+      "image": "/img/motherboard.webp",
+      "gallery": null,
+      "stock": 0,
+      "availability": {
+        "state": "order",
+        "qty": 0,
+        "supplierConfirmed": true,
+        "leadDays": 5
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "LGA1851",
+        "Z890",
+        "ATX",
+        "DDR5"
+      ],
+      "attrs": {
+        "brand": "ASRock",
+        "socket": "LGA1851",
+        "chipset": "Z890",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 192,
+        "maxFreq": 8000,
+        "m2Slots": 3,
+        "bios": "UEFI 2025.08"
+      },
+      "compat": {
+        "socket": "LGA1851",
+        "chipset": "Z890",
+        "formFactor": "ATX",
+        "ramType": "DDR5",
+        "maxRam": 192,
+        "maxFreq": 8000,
+        "biosSupport": [
+          "Ryzen 5000"
+        ]
+      },
+      "description": "Материнская плата ASRock Z890 Pro-A (ATX) с поддержкой DDR5 до 192 ГБ. Проверка сокета, типа памяти и версии BIOS доступна в конфигураторе.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0034",
+      "slug": "kingston-fury-beast-16-gb-ddr4-3200-p0034",
+      "sku": "GF-10238",
+      "name": "Kingston FURY Beast 16 ГБ DDR4-3200",
+      "brand": "Kingston",
+      "category": "ram",
+      "sub": "",
+      "price": 4900,
+      "oldPrice": null,
+      "purchasePrice": 3724,
+      "image": "/img/ram.webp",
+      "gallery": null,
+      "stock": 20,
+      "availability": {
+        "state": "in_stock",
+        "qty": 20,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "16 ГБ",
+        "DDR4-3200",
+        "2 модуля",
+        "DIMM"
+      ],
+      "attrs": {
+        "brand": "Kingston",
+        "type": "DDR4",
+        "capacity": 16,
+        "frequency": 3200,
+        "modules": 2,
+        "formFactor": "DIMM",
+        "timings": "CL30–CL36"
+      },
+      "compat": {
+        "ramType": "DDR4",
+        "capacity": 16,
+        "frequency": 3200
+      },
+      "description": "Комплект оперативной памяти Kingston FURY Beast 16 ГБ DDR4-3200. Совместимость по типу и частоте проверяется с выбранной материнской платой.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0035",
+      "slug": "corsair-vengeance-lpx-32-gb-ddr4-3600-p0035",
+      "sku": "GF-10245",
+      "name": "Corsair Vengeance LPX 32 ГБ DDR4-3600",
+      "brand": "Corsair",
+      "category": "ram",
+      "sub": "",
+      "price": 8900,
+      "oldPrice": null,
+      "purchasePrice": 6764,
+      "image": "/img/ram.webp",
+      "gallery": null,
+      "stock": 12,
+      "availability": {
+        "state": "in_stock",
+        "qty": 12,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "32 ГБ",
+        "DDR4-3600",
+        "2 модуля",
+        "DIMM"
+      ],
+      "attrs": {
+        "brand": "Corsair",
+        "type": "DDR4",
+        "capacity": 32,
+        "frequency": 3600,
+        "modules": 2,
+        "formFactor": "DIMM",
+        "timings": "CL30–CL36"
+      },
+      "compat": {
+        "ramType": "DDR4",
+        "capacity": 32,
+        "frequency": 3600
+      },
+      "description": "Комплект оперативной памяти Corsair Vengeance LPX 32 ГБ DDR4-3600. Совместимость по типу и частоте проверяется с выбранной материнской платой.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0036",
+      "slug": "g-skill-ripjaws-s5-32-gb-ddr5-6000-p0036",
+      "sku": "GF-10252",
+      "name": "G.Skill Ripjaws S5 32 ГБ DDR5-6000",
+      "brand": "G.Skill",
+      "category": "ram",
+      "sub": "",
+      "price": 13900,
+      "oldPrice": 15400,
+      "purchasePrice": 10564,
+      "image": "/img/ram.webp",
+      "gallery": null,
+      "stock": 9,
+      "availability": {
+        "state": "in_stock",
+        "qty": 9,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": true,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "32 ГБ",
+        "DDR5-6000",
+        "2 модуля",
+        "DIMM"
+      ],
+      "attrs": {
+        "brand": "G.Skill",
+        "type": "DDR5",
+        "capacity": 32,
+        "frequency": 6000,
+        "modules": 2,
+        "formFactor": "DIMM",
+        "timings": "CL30–CL36"
+      },
+      "compat": {
+        "ramType": "DDR5",
+        "capacity": 32,
+        "frequency": 6000
+      },
+      "description": "Комплект оперативной памяти G.Skill Ripjaws S5 32 ГБ DDR5-6000. Совместимость по типу и частоте проверяется с выбранной материнской платой.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0037",
+      "slug": "kingston-fury-beast-32-gb-ddr5-5600-p0037",
+      "sku": "GF-10259",
+      "name": "Kingston FURY Beast 32 ГБ DDR5-5600",
+      "brand": "Kingston",
+      "category": "ram",
+      "sub": "",
+      "price": 11900,
+      "oldPrice": null,
+      "purchasePrice": 9044,
+      "image": "/img/ram.webp",
+      "gallery": null,
+      "stock": 11,
+      "availability": {
+        "state": "in_stock",
+        "qty": 11,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "32 ГБ",
+        "DDR5-5600",
+        "2 модуля",
+        "DIMM"
+      ],
+      "attrs": {
+        "brand": "Kingston",
+        "type": "DDR5",
+        "capacity": 32,
+        "frequency": 5600,
+        "modules": 2,
+        "formFactor": "DIMM",
+        "timings": "CL30–CL36"
+      },
+      "compat": {
+        "ramType": "DDR5",
+        "capacity": 32,
+        "frequency": 5600
+      },
+      "description": "Комплект оперативной памяти Kingston FURY Beast 32 ГБ DDR5-5600. Совместимость по типу и частоте проверяется с выбранной материнской платой.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0038",
+      "slug": "corsair-dominator-64-gb-ddr5-6400-p0038",
+      "sku": "GF-10266",
+      "name": "Corsair Dominator 64 ГБ DDR5-6400",
+      "brand": "Corsair",
+      "category": "ram",
+      "sub": "",
+      "price": 26900,
+      "oldPrice": null,
+      "purchasePrice": 20444,
+      "image": "/img/ram.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "64 ГБ",
+        "DDR5-6400",
+        "2 модуля",
+        "DIMM"
+      ],
+      "attrs": {
+        "brand": "Corsair",
+        "type": "DDR5",
+        "capacity": 64,
+        "frequency": 6400,
+        "modules": 2,
+        "formFactor": "DIMM",
+        "timings": "CL30–CL36"
+      },
+      "compat": {
+        "ramType": "DDR5",
+        "capacity": 64,
+        "frequency": 6400
+      },
+      "description": "Комплект оперативной памяти Corsair Dominator 64 ГБ DDR5-6400. Совместимость по типу и частоте проверяется с выбранной материнской платой.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0039",
+      "slug": "adata-xpg-lancer-96-gb-ddr5-6000-p0039",
+      "sku": "GF-10273",
+      "name": "ADATA XPG Lancer 96 ГБ DDR5-6000",
+      "brand": "ADATA",
+      "category": "ram",
+      "sub": "",
+      "price": 38900,
+      "oldPrice": null,
+      "purchasePrice": 29564,
+      "image": "/img/ram.webp",
+      "gallery": null,
+      "stock": 0,
+      "availability": {
+        "state": "order",
+        "qty": 0,
+        "supplierConfirmed": true,
+        "leadDays": 5
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "96 ГБ",
+        "DDR5-6000",
+        "2 модуля",
+        "DIMM"
+      ],
+      "attrs": {
+        "brand": "ADATA",
+        "type": "DDR5",
+        "capacity": 96,
+        "frequency": 6000,
+        "modules": 2,
+        "formFactor": "DIMM",
+        "timings": "CL30–CL36"
+      },
+      "compat": {
+        "ramType": "DDR5",
+        "capacity": 96,
+        "frequency": 6000
+      },
+      "description": "Комплект оперативной памяти ADATA XPG Lancer 96 ГБ DDR5-6000. Совместимость по типу и частоте проверяется с выбранной материнской платой.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0040",
+      "slug": "crucial-16-gb-ddr5-5600-so-dimm-p0040",
+      "sku": "GF-10280",
+      "name": "Crucial 16 ГБ DDR5-5600 SO-DIMM",
+      "brand": "Crucial",
+      "category": "ram",
+      "sub": "",
+      "price": 5900,
+      "oldPrice": null,
+      "purchasePrice": 4484,
+      "image": "/img/ram.webp",
+      "gallery": null,
+      "stock": 7,
+      "availability": {
+        "state": "in_stock",
+        "qty": 7,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "16 ГБ",
+        "DDR5-5600",
+        "1 модуля",
+        "SO-DIMM"
+      ],
+      "attrs": {
+        "brand": "Crucial",
+        "type": "DDR5",
+        "capacity": 16,
+        "frequency": 5600,
+        "modules": 1,
+        "formFactor": "SO-DIMM",
+        "timings": "CL30–CL36"
+      },
+      "compat": {
+        "ramType": "DDR5",
+        "capacity": 16,
+        "frequency": 5600
+      },
+      "description": "Комплект оперативной памяти Crucial 16 ГБ DDR5-5600 SO-DIMM. Совместимость по типу и частоте проверяется с выбранной материнской платой.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0041",
+      "slug": "samsung-980-pro-1-tb-nvme-p0041",
+      "sku": "GF-10287",
+      "name": "Samsung 980 PRO 1 ТБ NVMe",
+      "brand": "Samsung",
+      "category": "storage",
+      "sub": "",
+      "price": 9900,
+      "oldPrice": 11400,
+      "purchasePrice": 7524,
+      "image": "/img/ssd.webp",
+      "gallery": null,
+      "stock": 15,
+      "availability": {
+        "state": "in_stock",
+        "qty": 15,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": true,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "1 ТБ",
+        "PCIe 4.0 x4",
+        "M.2 2280",
+        "7000 МБ/с"
+      ],
+      "attrs": {
+        "brand": "Samsung",
+        "type": "SSD",
+        "capacity": 1000,
+        "interface": "PCIe 4.0 x4",
+        "formFactor": "M.2 2280",
+        "read": 7000,
+        "write": 5000
+      },
+      "compat": {},
+      "description": "Накопитель Samsung 980 PRO 1 ТБ NVMe: чтение до 7000 МБ/с, запись до 5000 МБ/с. Гарантия производителя и проверка в нашей мастерской.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0042",
+      "slug": "wd-sn850x-2-tb-nvme-p0042",
+      "sku": "GF-10294",
+      "name": "WD SN850X 2 ТБ NVMe",
+      "brand": "WD",
+      "category": "storage",
+      "sub": "",
+      "price": 17900,
+      "oldPrice": null,
+      "purchasePrice": 13604,
+      "image": "/img/ssd.webp",
+      "gallery": null,
+      "stock": 8,
+      "availability": {
+        "state": "in_stock",
+        "qty": 8,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "2 ТБ",
+        "PCIe 4.0 x4",
+        "M.2 2280",
+        "7300 МБ/с"
+      ],
+      "attrs": {
+        "brand": "WD",
+        "type": "SSD",
+        "capacity": 2000,
+        "interface": "PCIe 4.0 x4",
+        "formFactor": "M.2 2280",
+        "read": 7300,
+        "write": 6600
+      },
+      "compat": {},
+      "description": "Накопитель WD SN850X 2 ТБ NVMe: чтение до 7300 МБ/с, запись до 6600 МБ/с. Гарантия производителя и проверка в нашей мастерской.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0043",
+      "slug": "crucial-p3-plus-500-gb-nvme-p0043",
+      "sku": "GF-10301",
+      "name": "Crucial P3 Plus 500 ГБ NVMe",
+      "brand": "Crucial",
+      "category": "storage",
+      "sub": "",
+      "price": 4900,
+      "oldPrice": null,
+      "purchasePrice": 3724,
+      "image": "/img/ssd.webp",
+      "gallery": null,
+      "stock": 18,
+      "availability": {
+        "state": "in_stock",
+        "qty": 18,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "500 ГБ",
+        "PCIe 4.0 x4",
+        "M.2 2280",
+        "4700 МБ/с"
+      ],
+      "attrs": {
+        "brand": "Crucial",
+        "type": "SSD",
+        "capacity": 500,
+        "interface": "PCIe 4.0 x4",
+        "formFactor": "M.2 2280",
+        "read": 4700,
+        "write": 1900
+      },
+      "compat": {},
+      "description": "Накопитель Crucial P3 Plus 500 ГБ NVMe: чтение до 4700 МБ/с, запись до 1900 МБ/с. Гарантия производителя и проверка в нашей мастерской.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0044",
+      "slug": "kingston-nv3-4-tb-nvme-p0044",
+      "sku": "GF-10308",
+      "name": "Kingston NV3 4 ТБ NVMe",
+      "brand": "Kingston",
+      "category": "storage",
+      "sub": "",
+      "price": 29900,
+      "oldPrice": null,
+      "purchasePrice": 22724,
+      "image": "/img/ssd.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "4 ТБ",
+        "PCIe 4.0 x4",
+        "M.2 2280",
+        "6000 МБ/с"
+      ],
+      "attrs": {
+        "brand": "Kingston",
+        "type": "SSD",
+        "capacity": 4000,
+        "interface": "PCIe 4.0 x4",
+        "formFactor": "M.2 2280",
+        "read": 6000,
+        "write": 5000
+      },
+      "compat": {},
+      "description": "Накопитель Kingston NV3 4 ТБ NVMe: чтение до 6000 МБ/с, запись до 5000 МБ/с. Гарантия производителя и проверка в нашей мастерской.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0045",
+      "slug": "samsung-870-evo-1-tb-sata-p0045",
+      "sku": "GF-10315",
+      "name": "Samsung 870 EVO 1 ТБ SATA",
+      "brand": "Samsung",
+      "category": "storage",
+      "sub": "",
+      "price": 8900,
+      "oldPrice": null,
+      "purchasePrice": 6764,
+      "image": "/img/ssd.webp",
+      "gallery": null,
+      "stock": 10,
+      "availability": {
+        "state": "in_stock",
+        "qty": 10,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "1 ТБ",
+        "SATA III",
+        "2.5\"",
+        "560 МБ/с"
+      ],
+      "attrs": {
+        "brand": "Samsung",
+        "type": "SSD",
+        "capacity": 1000,
+        "interface": "SATA III",
+        "formFactor": "2.5\"",
+        "read": 560,
+        "write": 530
+      },
+      "compat": {},
+      "description": "Накопитель Samsung 870 EVO 1 ТБ SATA: чтение до 560 МБ/с, запись до 530 МБ/с. Гарантия производителя и проверка в нашей мастерской.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0046",
+      "slug": "seagate-barracuda-4-tb-hdd-p0046",
+      "sku": "GF-10322",
+      "name": "Seagate BarraCuda 4 ТБ HDD",
+      "brand": "Seagate",
+      "category": "storage",
+      "sub": "",
+      "price": 9900,
+      "oldPrice": null,
+      "purchasePrice": 7524,
+      "image": "/img/ssd.webp",
+      "gallery": null,
+      "stock": 6,
+      "availability": {
+        "state": "in_stock",
+        "qty": 6,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "4 ТБ",
+        "SATA III",
+        "3.5\"",
+        "190 МБ/с"
+      ],
+      "attrs": {
+        "brand": "Seagate",
+        "type": "HDD",
+        "capacity": 4000,
+        "interface": "SATA III",
+        "formFactor": "3.5\"",
+        "read": 190,
+        "write": 180
+      },
+      "compat": {},
+      "description": "Накопитель Seagate BarraCuda 4 ТБ HDD: чтение до 190 МБ/с, запись до 180 МБ/с. Гарантия производителя и проверка в нашей мастерской.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0047",
+      "slug": "wd-red-plus-8-tb-hdd-p0047",
+      "sku": "GF-10329",
+      "name": "WD Red Plus 8 ТБ HDD",
+      "brand": "WD",
+      "category": "storage",
+      "sub": "",
+      "price": 19900,
+      "oldPrice": null,
+      "purchasePrice": 15124,
+      "image": "/img/ssd.webp",
+      "gallery": null,
+      "stock": 0,
+      "availability": {
+        "state": "order",
+        "qty": 0,
+        "supplierConfirmed": true,
+        "leadDays": 5
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "8 ТБ",
+        "SATA III",
+        "3.5\"",
+        "210 МБ/с"
+      ],
+      "attrs": {
+        "brand": "WD",
+        "type": "HDD",
+        "capacity": 8000,
+        "interface": "SATA III",
+        "formFactor": "3.5\"",
+        "read": 210,
+        "write": 200
+      },
+      "compat": {},
+      "description": "Накопитель WD Red Plus 8 ТБ HDD: чтение до 210 МБ/с, запись до 200 МБ/с. Гарантия производителя и проверка в нашей мастерской.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0048",
+      "slug": "be-quiet-pure-power-12-m-650-vt-p0048",
+      "sku": "GF-10336",
+      "name": "be quiet! Pure Power 12 M 650 Вт",
+      "brand": "be quiet!",
+      "category": "psu",
+      "sub": "",
+      "price": 8900,
+      "oldPrice": null,
+      "purchasePrice": 6764,
+      "image": "/img/psu.webp",
+      "gallery": null,
+      "stock": 9,
+      "availability": {
+        "state": "in_stock",
+        "qty": 9,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "650 Вт",
+        "80 PLUS Gold",
+        "Полностью модульный"
+      ],
+      "attrs": {
+        "brand": "be quiet!",
+        "wattage": 650,
+        "certification": "80 PLUS Gold",
+        "modular": "Полностью модульный",
+        "connectors": "2×PCIe 8-pin"
+      },
+      "compat": {
+        "wattage": 650,
+        "connectors": "8-pin"
+      },
+      "description": "Блок питания be quiet! Pure Power 12 M 650 Вт с запасом по мощности и современными разъёмами. Конфигуратор рассчитает потребление всей системы.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0049",
+      "slug": "corsair-rm750e-750-vt-p0049",
+      "sku": "GF-10343",
+      "name": "Corsair RM750e 750 Вт",
+      "brand": "Corsair",
+      "category": "psu",
+      "sub": "",
+      "price": 11900,
+      "oldPrice": null,
+      "purchasePrice": 9044,
+      "image": "/img/psu.webp",
+      "gallery": null,
+      "stock": 7,
+      "availability": {
+        "state": "in_stock",
+        "qty": 7,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "750 Вт",
+        "80 PLUS Gold",
+        "Полностью модульный"
+      ],
+      "attrs": {
+        "brand": "Corsair",
+        "wattage": 750,
+        "certification": "80 PLUS Gold",
+        "modular": "Полностью модульный",
+        "connectors": "12V-2x6, 3×PCIe 8-pin"
+      },
+      "compat": {
+        "wattage": 750,
+        "connectors": "12V-2x6"
+      },
+      "description": "Блок питания Corsair RM750e 750 Вт с запасом по мощности и современными разъёмами. Конфигуратор рассчитает потребление всей системы.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0050",
+      "slug": "seasonic-focus-gx-850-850-vt-p0050",
+      "sku": "GF-10350",
+      "name": "Seasonic Focus GX-850 850 Вт",
+      "brand": "Seasonic",
+      "category": "psu",
+      "sub": "",
+      "price": 14900,
+      "oldPrice": null,
+      "purchasePrice": 11324,
+      "image": "/img/psu.webp",
+      "gallery": null,
+      "stock": 5,
+      "availability": {
+        "state": "in_stock",
+        "qty": 5,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "850 Вт",
+        "80 PLUS Gold",
+        "Полностью модульный"
+      ],
+      "attrs": {
+        "brand": "Seasonic",
+        "wattage": 850,
+        "certification": "80 PLUS Gold",
+        "modular": "Полностью модульный",
+        "connectors": "12V-2x6, 3×PCIe 8-pin"
+      },
+      "compat": {
+        "wattage": 850,
+        "connectors": "12V-2x6"
+      },
+      "description": "Блок питания Seasonic Focus GX-850 850 Вт с запасом по мощности и современными разъёмами. Конфигуратор рассчитает потребление всей системы.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0051",
+      "slug": "msi-mpg-a1000g-1000-vt-p0051",
+      "sku": "GF-10357",
+      "name": "MSI MPG A1000G 1000 Вт",
+      "brand": "MSI",
+      "category": "psu",
+      "sub": "",
+      "price": 18900,
+      "oldPrice": null,
+      "purchasePrice": 14364,
+      "image": "/img/psu.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "1000 Вт",
+        "80 PLUS Gold",
+        "Полностью модульный"
+      ],
+      "attrs": {
+        "brand": "MSI",
+        "wattage": 1000,
+        "certification": "80 PLUS Gold",
+        "modular": "Полностью модульный",
+        "connectors": "12V-2x6, 3×PCIe 8-pin"
+      },
+      "compat": {
+        "wattage": 1000,
+        "connectors": "12V-2x6"
+      },
+      "description": "Блок питания MSI MPG A1000G 1000 Вт с запасом по мощности и современными разъёмами. Конфигуратор рассчитает потребление всей системы.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0052",
+      "slug": "thermaltake-toughpower-1200-vt-p0052",
+      "sku": "GF-10364",
+      "name": "Thermaltake Toughpower 1200 Вт",
+      "brand": "Thermaltake",
+      "category": "psu",
+      "sub": "",
+      "price": 26900,
+      "oldPrice": null,
+      "purchasePrice": 20444,
+      "image": "/img/psu.webp",
+      "gallery": null,
+      "stock": 0,
+      "availability": {
+        "state": "order",
+        "qty": 0,
+        "supplierConfirmed": true,
+        "leadDays": 5
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "1200 Вт",
+        "80 PLUS Platinum",
+        "Полностью модульный"
+      ],
+      "attrs": {
+        "brand": "Thermaltake",
+        "wattage": 1200,
+        "certification": "80 PLUS Platinum",
+        "modular": "Полностью модульный",
+        "connectors": "12V-2x6, 3×PCIe 8-pin"
+      },
+      "compat": {
+        "wattage": 1200,
+        "connectors": "12V-2x6"
+      },
+      "description": "Блок питания Thermaltake Toughpower 1200 Вт с запасом по мощности и современными разъёмами. Конфигуратор рассчитает потребление всей системы.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0053",
+      "slug": "deepcool-pk550d-550-vt-p0053",
+      "sku": "GF-10371",
+      "name": "Deepcool PK550D 550 Вт",
+      "brand": "Deepcool",
+      "category": "psu",
+      "sub": "",
+      "price": 5900,
+      "oldPrice": null,
+      "purchasePrice": 4484,
+      "image": "/img/psu.webp",
+      "gallery": null,
+      "stock": 12,
+      "availability": {
+        "state": "in_stock",
+        "qty": 12,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "550 Вт",
+        "80 PLUS Bronze",
+        "Немодульный"
+      ],
+      "attrs": {
+        "brand": "Deepcool",
+        "wattage": 550,
+        "certification": "80 PLUS Bronze",
+        "modular": "Немодульный",
+        "connectors": "2×PCIe 8-pin"
+      },
+      "compat": {
+        "wattage": 550,
+        "connectors": "8-pin"
+      },
+      "description": "Блок питания Deepcool PK550D 550 Вт с запасом по мощности и современными разъёмами. Конфигуратор рассчитает потребление всей системы.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0054",
+      "slug": "fractal-design-north-charcoal-p0054",
+      "sku": "GF-10378",
+      "name": "Fractal Design North Charcoal",
+      "brand": "Fractal Design",
+      "category": "case",
+      "sub": "",
+      "price": 13900,
+      "oldPrice": null,
+      "purchasePrice": 10564,
+      "image": "/img/case.webp",
+      "gallery": null,
+      "stock": 5,
+      "availability": {
+        "state": "in_stock",
+        "qty": 5,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Mid Tower",
+        "Видеокарта до 355 мм",
+        "Кулер до 170 мм"
+      ],
+      "attrs": {
+        "brand": "Fractal Design",
+        "type": "Mid Tower",
+        "maxGpuLength": 355,
+        "maxCoolerHeight": 170,
+        "formFactorSupport": [
+          "ATX",
+          "Micro-ATX",
+          "Mini-ITX"
+        ],
+        "fansIncluded": 2
+      },
+      "compat": {
+        "maxGpuLength": 355,
+        "maxCoolerHeight": 170,
+        "formFactorSupport": [
+          "ATX",
+          "Micro-ATX",
+          "Mini-ITX"
+        ]
+      },
+      "description": "Корпус Fractal Design North Charcoal: поддержка видеокарт до 355 мм и башенных кулеров до 170 мм.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0055",
+      "slug": "lian-li-lancool-216-p0055",
+      "sku": "GF-10385",
+      "name": "Lian Li Lancool 216",
+      "brand": "Lian Li",
+      "category": "case",
+      "sub": "",
+      "price": 11900,
+      "oldPrice": null,
+      "purchasePrice": 9044,
+      "image": "/img/case.webp",
+      "gallery": null,
+      "stock": 7,
+      "availability": {
+        "state": "in_stock",
+        "qty": 7,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Mid Tower",
+        "Видеокарта до 392 мм",
+        "Кулер до 180 мм"
+      ],
+      "attrs": {
+        "brand": "Lian Li",
+        "type": "Mid Tower",
+        "maxGpuLength": 392,
+        "maxCoolerHeight": 180,
+        "formFactorSupport": [
+          "ATX",
+          "Micro-ATX",
+          "Mini-ITX"
+        ],
+        "fansIncluded": 3
+      },
+      "compat": {
+        "maxGpuLength": 392,
+        "maxCoolerHeight": 180,
+        "formFactorSupport": [
+          "ATX",
+          "Micro-ATX",
+          "Mini-ITX"
+        ]
+      },
+      "description": "Корпус Lian Li Lancool 216: поддержка видеокарт до 392 мм и башенных кулеров до 180 мм.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0056",
+      "slug": "nzxt-h7-flow-p0056",
+      "sku": "GF-10392",
+      "name": "NZXT H7 Flow",
+      "brand": "NZXT",
+      "category": "case",
+      "sub": "",
+      "price": 14900,
+      "oldPrice": null,
+      "purchasePrice": 11324,
+      "image": "/img/case.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Mid Tower",
+        "Видеокарта до 400 мм",
+        "Кулер до 185 мм"
+      ],
+      "attrs": {
+        "brand": "NZXT",
+        "type": "Mid Tower",
+        "maxGpuLength": 400,
+        "maxCoolerHeight": 185,
+        "formFactorSupport": [
+          "ATX",
+          "Micro-ATX",
+          "Mini-ITX"
+        ],
+        "fansIncluded": 2
+      },
+      "compat": {
+        "maxGpuLength": 400,
+        "maxCoolerHeight": 185,
+        "formFactorSupport": [
+          "ATX",
+          "Micro-ATX",
+          "Mini-ITX"
+        ]
+      },
+      "description": "Корпус NZXT H7 Flow: поддержка видеокарт до 400 мм и башенных кулеров до 185 мм.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0057",
+      "slug": "cooler-master-nr200p-p0057",
+      "sku": "GF-10399",
+      "name": "Cooler Master NR200P",
+      "brand": "Cooler Master",
+      "category": "case",
+      "sub": "",
+      "price": 10900,
+      "oldPrice": null,
+      "purchasePrice": 8284,
+      "image": "/img/case.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Mini-ITX",
+        "Видеокарта до 330 мм",
+        "Кулер до 155 мм"
+      ],
+      "attrs": {
+        "brand": "Cooler Master",
+        "type": "Mini-ITX",
+        "maxGpuLength": 330,
+        "maxCoolerHeight": 155,
+        "formFactorSupport": [
+          "Mini-ITX"
+        ],
+        "fansIncluded": 2
+      },
+      "compat": {
+        "maxGpuLength": 330,
+        "maxCoolerHeight": 155,
+        "formFactorSupport": [
+          "Mini-ITX"
+        ]
+      },
+      "description": "Корпус Cooler Master NR200P: поддержка видеокарт до 330 мм и башенных кулеров до 155 мм.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0058",
+      "slug": "be-quiet-silent-base-802-p0058",
+      "sku": "GF-10406",
+      "name": "be quiet! Silent Base 802",
+      "brand": "be quiet!",
+      "category": "case",
+      "sub": "",
+      "price": 19900,
+      "oldPrice": null,
+      "purchasePrice": 15124,
+      "image": "/img/case.webp",
+      "gallery": null,
+      "stock": 2,
+      "availability": {
+        "state": "in_stock",
+        "qty": 2,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Full Tower",
+        "Видеокарта до 432 мм",
+        "Кулер до 185 мм"
+      ],
+      "attrs": {
+        "brand": "be quiet!",
+        "type": "Full Tower",
+        "maxGpuLength": 432,
+        "maxCoolerHeight": 185,
+        "formFactorSupport": [
+          "ATX",
+          "Micro-ATX",
+          "Mini-ITX"
+        ],
+        "fansIncluded": 2
+      },
+      "compat": {
+        "maxGpuLength": 432,
+        "maxCoolerHeight": 185,
+        "formFactorSupport": [
+          "ATX",
+          "Micro-ATX",
+          "Mini-ITX"
+        ]
+      },
+      "description": "Корпус be quiet! Silent Base 802: поддержка видеокарт до 432 мм и башенных кулеров до 185 мм.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0059",
+      "slug": "deepcool-ak620-digital-p0059",
+      "sku": "GF-10413",
+      "name": "Deepcool AK620 Digital",
+      "brand": "Deepcool",
+      "category": "cooling",
+      "sub": "",
+      "price": 6900,
+      "oldPrice": null,
+      "purchasePrice": 5244,
+      "image": "/img/cooling.webp",
+      "gallery": null,
+      "stock": 8,
+      "availability": {
+        "state": "in_stock",
+        "qty": 8,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Башенный",
+        "LGA1700 / AM5 / AM4",
+        "Высота 162 мм"
+      ],
+      "attrs": {
+        "brand": "Deepcool",
+        "type": "Башенный",
+        "socket": "LGA1700 / AM5 / AM4",
+        "height": 162,
+        "tdp": 260,
+        "radiator": "—"
+      },
+      "compat": {
+        "socketList": [
+          "LGA1700",
+          "AM5",
+          "AM4"
+        ],
+        "height": 162,
+        "tdp": 260,
+        "type": "Башенный"
+      },
+      "description": "Система охлаждения Deepcool AK620 Digital с рассеиванием до 260 Вт. Поддержка сокетов: LGA1700 / AM5 / AM4.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0060",
+      "slug": "noctua-nh-d15-chromax-black-p0060",
+      "sku": "GF-10420",
+      "name": "Noctua NH-D15 chromax.black",
+      "brand": "Noctua",
+      "category": "cooling",
+      "sub": "",
+      "price": 12900,
+      "oldPrice": null,
+      "purchasePrice": 9804,
+      "image": "/img/cooling.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Башенный",
+        "LGA1700 / LGA1851 / AM5",
+        "Высота 165 мм"
+      ],
+      "attrs": {
+        "brand": "Noctua",
+        "type": "Башенный",
+        "socket": "LGA1700 / LGA1851 / AM5",
+        "height": 165,
+        "tdp": 250,
+        "radiator": "—"
+      },
+      "compat": {
+        "socketList": [
+          "LGA1700",
+          "LGA1851",
+          "AM5"
+        ],
+        "height": 165,
+        "tdp": 250,
+        "type": "Башенный"
+      },
+      "description": "Система охлаждения Noctua NH-D15 chromax.black с рассеиванием до 250 Вт. Поддержка сокетов: LGA1700 / LGA1851 / AM5.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0061",
+      "slug": "arctic-liquid-freezer-iii-360-p0061",
+      "sku": "GF-10427",
+      "name": "Arctic Liquid Freezer III 360",
+      "brand": "Arctic",
+      "category": "cooling",
+      "sub": "",
+      "price": 11900,
+      "oldPrice": null,
+      "purchasePrice": 9044,
+      "image": "/img/cooling.webp",
+      "gallery": null,
+      "stock": 5,
+      "availability": {
+        "state": "in_stock",
+        "qty": 5,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Жидкостное",
+        "LGA1700 / LGA1851 / AM5",
+        "Радиатор 360 мм"
+      ],
+      "attrs": {
+        "brand": "Arctic",
+        "type": "Жидкостное",
+        "socket": "LGA1700 / LGA1851 / AM5",
+        "height": 0,
+        "tdp": 350,
+        "radiator": "360 мм"
+      },
+      "compat": {
+        "socketList": [
+          "LGA1700",
+          "LGA1851",
+          "AM5"
+        ],
+        "height": 0,
+        "tdp": 350,
+        "type": "Жидкостное"
+      },
+      "description": "Система охлаждения Arctic Liquid Freezer III 360 с рассеиванием до 350 Вт. Поддержка сокетов: LGA1700 / LGA1851 / AM5.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0062",
+      "slug": "corsair-icue-h150i-elite-p0062",
+      "sku": "GF-10434",
+      "name": "Corsair iCUE H150i Elite",
+      "brand": "Corsair",
+      "category": "cooling",
+      "sub": "",
+      "price": 18900,
+      "oldPrice": null,
+      "purchasePrice": 14364,
+      "image": "/img/cooling.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Жидкостное",
+        "LGA1700 / AM5 / AM4",
+        "Радиатор 360 мм"
+      ],
+      "attrs": {
+        "brand": "Corsair",
+        "type": "Жидкостное",
+        "socket": "LGA1700 / AM5 / AM4",
+        "height": 0,
+        "tdp": 320,
+        "radiator": "360 мм"
+      },
+      "compat": {
+        "socketList": [
+          "LGA1700",
+          "AM5",
+          "AM4"
+        ],
+        "height": 0,
+        "tdp": 320,
+        "type": "Жидкостное"
+      },
+      "description": "Система охлаждения Corsair iCUE H150i Elite с рассеиванием до 320 Вт. Поддержка сокетов: LGA1700 / AM5 / AM4.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0063",
+      "slug": "be-quiet-pure-rock-2-p0063",
+      "sku": "GF-10441",
+      "name": "be quiet! Pure Rock 2",
+      "brand": "be quiet!",
+      "category": "cooling",
+      "sub": "",
+      "price": 4900,
+      "oldPrice": null,
+      "purchasePrice": 3724,
+      "image": "/img/cooling.webp",
+      "gallery": null,
+      "stock": 10,
+      "availability": {
+        "state": "in_stock",
+        "qty": 10,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Башенный",
+        "LGA1700 / AM4",
+        "Высота 155 мм"
+      ],
+      "attrs": {
+        "brand": "be quiet!",
+        "type": "Башенный",
+        "socket": "LGA1700 / AM4",
+        "height": 155,
+        "tdp": 150,
+        "radiator": "—"
+      },
+      "compat": {
+        "socketList": [
+          "LGA1700",
+          "AM4"
+        ],
+        "height": 155,
+        "tdp": 150,
+        "type": "Башенный"
+      },
+      "description": "Система охлаждения be quiet! Pure Rock 2 с рассеиванием до 150 Вт. Поддержка сокетов: LGA1700 / AM4.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0064",
+      "slug": "arctic-p12-pwm-pst-120-mm-5-sht-p0064",
+      "sku": "GF-10448",
+      "name": "Arctic P12 PWM PST 120 мм (5 шт.)",
+      "brand": "Arctic",
+      "category": "cooling",
+      "sub": "Вентиляторы",
+      "price": 3900,
+      "oldPrice": null,
+      "purchasePrice": 2964,
+      "image": "/img/cooling.webp",
+      "gallery": null,
+      "stock": 14,
+      "availability": {
+        "state": "in_stock",
+        "qty": 14,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Вентиляторы",
+        "120 мм",
+        "4-pin PWM"
+      ],
+      "attrs": {
+        "brand": "Arctic",
+        "type": "Вентиляторы",
+        "socket": "Универсальный",
+        "height": 25,
+        "tdp": 0,
+        "connection": "4-pin PWM",
+        "size": 120
+      },
+      "compat": {},
+      "description": "Комплект вентиляторов Arctic P12 PWM PST 120 мм (5 шт.) для улучшения продуваемости корпуса.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0065",
+      "slug": "noctua-nf-a12x25-120-mm-p0065",
+      "sku": "GF-10455",
+      "name": "Noctua NF-A12x25 120 мм",
+      "brand": "Noctua",
+      "category": "cooling",
+      "sub": "Вентиляторы",
+      "price": 3900,
+      "oldPrice": null,
+      "purchasePrice": 2964,
+      "image": "/img/cooling.webp",
+      "gallery": null,
+      "stock": 6,
+      "availability": {
+        "state": "in_stock",
+        "qty": 6,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Вентиляторы",
+        "120 мм",
+        "4-pin PWM"
+      ],
+      "attrs": {
+        "brand": "Noctua",
+        "type": "Вентиляторы",
+        "socket": "Универсальный",
+        "height": 25,
+        "tdp": 0,
+        "connection": "4-pin PWM",
+        "size": 120
+      },
+      "compat": {},
+      "description": "Комплект вентиляторов Noctua NF-A12x25 120 мм для улучшения продуваемости корпуса.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0066",
+      "slug": "lian-li-uni-fan-sl-infinity-140-mm-p0066",
+      "sku": "GF-10462",
+      "name": "Lian Li UNI FAN SL-Infinity 140 мм",
+      "brand": "Lian Li",
+      "category": "cooling",
+      "sub": "Вентиляторы",
+      "price": 5900,
+      "oldPrice": null,
+      "purchasePrice": 4484,
+      "image": "/img/cooling.webp",
+      "gallery": null,
+      "stock": 0,
+      "availability": {
+        "state": "order",
+        "qty": 0,
+        "supplierConfirmed": true,
+        "leadDays": 5
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Вентиляторы",
+        "140 мм",
+        "ARGB + PWM"
+      ],
+      "attrs": {
+        "brand": "Lian Li",
+        "type": "Вентиляторы",
+        "socket": "Универсальный",
+        "height": 25,
+        "tdp": 0,
+        "connection": "ARGB + PWM",
+        "size": 140
+      },
+      "compat": {},
+      "description": "Комплект вентиляторов Lian Li UNI FAN SL-Infinity 140 мм для улучшения продуваемости корпуса.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0067",
+      "slug": "asus-vivobook-16-m1605-p0067",
+      "sku": "GF-10469",
+      "name": "ASUS Vivobook 16 M1605",
+      "brand": "ASUS",
+      "category": "laptop",
+      "sub": "",
+      "price": 64900,
+      "oldPrice": 69900,
+      "purchasePrice": 49324,
+      "image": "/img/laptop.webp",
+      "gallery": null,
+      "stock": 8,
+      "availability": {
+        "state": "in_stock",
+        "qty": 8,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": true,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "AMD Ryzen 7 7730U",
+        "Radeon Graphics",
+        "16 ГБ DDR4",
+        "16\""
+      ],
+      "attrs": {
+        "brand": "ASUS",
+        "cpu": "AMD Ryzen 7 7730U",
+        "gpu": "Radeon Graphics",
+        "ram": "16 ГБ DDR4",
+        "storage": "512 ГБ SSD",
+        "diagonal": 16,
+        "resolution": "1920×1200"
+      },
+      "compat": {},
+      "description": "Ноутбук ASUS Vivobook 16 M1605 — AMD Ryzen 7 7730U, 16 ГБ DDR4 памяти, накопитель 512 ГБ SSD. Поставляется с официальной гарантией производителя.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0068",
+      "slug": "lenovo-ideapad-slim-5-14-p0068",
+      "sku": "GF-10476",
+      "name": "Lenovo IdeaPad Slim 5 14",
+      "brand": "Lenovo",
+      "category": "laptop",
+      "sub": "",
+      "price": 84900,
+      "oldPrice": null,
+      "purchasePrice": 64524,
+      "image": "/img/laptop.webp",
+      "gallery": null,
+      "stock": 5,
+      "availability": {
+        "state": "in_stock",
+        "qty": 5,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": true,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Intel Core Ultra 5 125U",
+        "Intel Graphics",
+        "16 ГБ DDR5",
+        "14\""
+      ],
+      "attrs": {
+        "brand": "Lenovo",
+        "cpu": "Intel Core Ultra 5 125U",
+        "gpu": "Intel Graphics",
+        "ram": "16 ГБ DDR5",
+        "storage": "1 ТБ SSD",
+        "diagonal": 14,
+        "resolution": "1920×1200"
+      },
+      "compat": {},
+      "description": "Ноутбук Lenovo IdeaPad Slim 5 14 — Intel Core Ultra 5 125U, 16 ГБ DDR5 памяти, накопитель 1 ТБ SSD. Поставляется с официальной гарантией производителя.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0069",
+      "slug": "hp-probook-450-g10-p0069",
+      "sku": "GF-10483",
+      "name": "HP ProBook 450 G10",
+      "brand": "HP",
+      "category": "laptop",
+      "sub": "",
+      "price": 79900,
+      "oldPrice": null,
+      "purchasePrice": 60724,
+      "image": "/img/laptop.webp",
+      "gallery": null,
+      "stock": 6,
+      "availability": {
+        "state": "in_stock",
+        "qty": 6,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Intel Core i5-1335U",
+        "Intel Iris Xe",
+        "16 ГБ DDR4",
+        "15.6\""
+      ],
+      "attrs": {
+        "brand": "HP",
+        "cpu": "Intel Core i5-1335U",
+        "gpu": "Intel Iris Xe",
+        "ram": "16 ГБ DDR4",
+        "storage": "512 ГБ SSD",
+        "diagonal": 15.6,
+        "resolution": "1920×1200"
+      },
+      "compat": {},
+      "description": "Ноутбук HP ProBook 450 G10 — Intel Core i5-1335U, 16 ГБ DDR4 памяти, накопитель 512 ГБ SSD. Поставляется с официальной гарантией производителя.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0070",
+      "slug": "asus-tuf-gaming-a15-p0070",
+      "sku": "GF-10490",
+      "name": "ASUS TUF Gaming A15",
+      "brand": "ASUS",
+      "category": "laptop",
+      "sub": "",
+      "price": 119900,
+      "oldPrice": null,
+      "purchasePrice": 91124,
+      "image": "/img/laptop.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "AMD Ryzen 7 7735HS",
+        "RTX 4060 8 ГБ",
+        "16 ГБ DDR5",
+        "15.6\""
+      ],
+      "attrs": {
+        "brand": "ASUS",
+        "cpu": "AMD Ryzen 7 7735HS",
+        "gpu": "RTX 4060 8 ГБ",
+        "ram": "16 ГБ DDR5",
+        "storage": "1 ТБ SSD",
+        "diagonal": 15.6,
+        "resolution": "1920×1200"
+      },
+      "compat": {},
+      "description": "Ноутбук ASUS TUF Gaming A15 — AMD Ryzen 7 7735HS, 16 ГБ DDR5 памяти, накопитель 1 ТБ SSD. Поставляется с официальной гарантией производителя.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0071",
+      "slug": "lenovo-legion-pro-7-16-p0071",
+      "sku": "GF-10497",
+      "name": "Lenovo Legion Pro 7 16",
+      "brand": "Lenovo",
+      "category": "laptop",
+      "sub": "",
+      "price": 219900,
+      "oldPrice": null,
+      "purchasePrice": 167124,
+      "image": "/img/laptop.webp",
+      "gallery": null,
+      "stock": 0,
+      "availability": {
+        "state": "order",
+        "qty": 0,
+        "supplierConfirmed": true,
+        "leadDays": 5
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Intel Core i9-14900HX",
+        "RTX 4080 12 ГБ",
+        "32 ГБ DDR5",
+        "16\""
+      ],
+      "attrs": {
+        "brand": "Lenovo",
+        "cpu": "Intel Core i9-14900HX",
+        "gpu": "RTX 4080 12 ГБ",
+        "ram": "32 ГБ DDR5",
+        "storage": "2 ТБ SSD",
+        "diagonal": 16,
+        "resolution": "1920×1200"
+      },
+      "compat": {},
+      "description": "Ноутбук Lenovo Legion Pro 7 16 — Intel Core i9-14900HX, 32 ГБ DDR5 памяти, накопитель 2 ТБ SSD. Поставляется с официальной гарантией производителя.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0072",
+      "slug": "samsung-odyssey-g5-27-165-gts-p0072",
+      "sku": "GF-10504",
+      "name": "Samsung Odyssey G5 27\" 165 Гц",
+      "brand": "Samsung",
+      "category": "monitor",
+      "sub": "",
+      "price": 27900,
+      "oldPrice": null,
+      "purchasePrice": 21204,
+      "image": "/img/monitor.webp",
+      "gallery": null,
+      "stock": 7,
+      "availability": {
+        "state": "in_stock",
+        "qty": 7,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "27\"",
+        "2560×1440",
+        "165 Гц",
+        "VA"
+      ],
+      "attrs": {
+        "brand": "Samsung",
+        "diagonal": 27,
+        "resolution": "2560×1440",
+        "refresh": 165,
+        "matrix": "VA",
+        "response": 1,
+        "aspect": "16:9"
+      },
+      "compat": {},
+      "description": "Монитор Samsung Odyssey G5 27\" 165 Гц с матрицей VA, разрешением 2560×1440 и частотой 165 Гц.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0073",
+      "slug": "lg-ultragear-27gp850-27-180-gts-p0073",
+      "sku": "GF-10511",
+      "name": "LG UltraGear 27GP850 27\" 180 Гц",
+      "brand": "LG",
+      "category": "monitor",
+      "sub": "",
+      "price": 34900,
+      "oldPrice": null,
+      "purchasePrice": 26524,
+      "image": "/img/monitor.webp",
+      "gallery": null,
+      "stock": 5,
+      "availability": {
+        "state": "in_stock",
+        "qty": 5,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "27\"",
+        "2560×1440",
+        "180 Гц",
+        "IPS"
+      ],
+      "attrs": {
+        "brand": "LG",
+        "diagonal": 27,
+        "resolution": "2560×1440",
+        "refresh": 180,
+        "matrix": "IPS",
+        "response": 1,
+        "aspect": "16:9"
+      },
+      "compat": {},
+      "description": "Монитор LG UltraGear 27GP850 27\" 180 Гц с матрицей IPS, разрешением 2560×1440 и частотой 180 Гц.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0074",
+      "slug": "asus-rog-swift-pg32ucdm-32-oled-p0074",
+      "sku": "GF-10518",
+      "name": "ASUS ROG Swift PG32UCDM 32\" OLED",
+      "brand": "ASUS",
+      "category": "monitor",
+      "sub": "",
+      "price": 119900,
+      "oldPrice": null,
+      "purchasePrice": 91124,
+      "image": "/img/monitor.webp",
+      "gallery": null,
+      "stock": 2,
+      "availability": {
+        "state": "in_stock",
+        "qty": 2,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": true,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "32\"",
+        "3840×2160",
+        "240 Гц",
+        "OLED"
+      ],
+      "attrs": {
+        "brand": "ASUS",
+        "diagonal": 32,
+        "resolution": "3840×2160",
+        "refresh": 240,
+        "matrix": "OLED",
+        "response": 0.03,
+        "aspect": "16:9"
+      },
+      "compat": {},
+      "description": "Монитор ASUS ROG Swift PG32UCDM 32\" OLED с матрицей OLED, разрешением 3840×2160 и частотой 240 Гц.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0075",
+      "slug": "dell-ultrasharp-u2723qe-27-4k-p0075",
+      "sku": "GF-10525",
+      "name": "Dell UltraSharp U2723QE 27\" 4K",
+      "brand": "Dell",
+      "category": "monitor",
+      "sub": "",
+      "price": 59900,
+      "oldPrice": null,
+      "purchasePrice": 45524,
+      "image": "/img/monitor.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "27\"",
+        "3840×2160",
+        "60 Гц",
+        "IPS Black"
+      ],
+      "attrs": {
+        "brand": "Dell",
+        "diagonal": 27,
+        "resolution": "3840×2160",
+        "refresh": 60,
+        "matrix": "IPS Black",
+        "response": 5,
+        "aspect": "16:9"
+      },
+      "compat": {},
+      "description": "Монитор Dell UltraSharp U2723QE 27\" 4K с матрицей IPS Black, разрешением 3840×2160 и частотой 60 Гц.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0076",
+      "slug": "lg-ultrawide-34wn80c-34-p0076",
+      "sku": "GF-10532",
+      "name": "LG UltraWide 34WN80C 34\"",
+      "brand": "LG",
+      "category": "monitor",
+      "sub": "",
+      "price": 64900,
+      "oldPrice": null,
+      "purchasePrice": 49324,
+      "image": "/img/monitor.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "34\"",
+        "3440×1440",
+        "60 Гц",
+        "IPS"
+      ],
+      "attrs": {
+        "brand": "LG",
+        "diagonal": 34,
+        "resolution": "3440×1440",
+        "refresh": 60,
+        "matrix": "IPS",
+        "response": 5,
+        "aspect": "21:9"
+      },
+      "compat": {},
+      "description": "Монитор LG UltraWide 34WN80C 34\" с матрицей IPS, разрешением 3440×1440 и частотой 60 Гц.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0077",
+      "slug": "aoc-24g2spu-24-165-gts-p0077",
+      "sku": "GF-10539",
+      "name": "AOC 24G2SPU 24\" 165 Гц",
+      "brand": "AOC",
+      "category": "monitor",
+      "sub": "",
+      "price": 18900,
+      "oldPrice": 21900,
+      "purchasePrice": 14364,
+      "image": "/img/monitor.webp",
+      "gallery": null,
+      "stock": 9,
+      "availability": {
+        "state": "in_stock",
+        "qty": 9,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": true,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "24\"",
+        "1920×1080",
+        "165 Гц",
+        "IPS"
+      ],
+      "attrs": {
+        "brand": "AOC",
+        "diagonal": 24,
+        "resolution": "1920×1080",
+        "refresh": 165,
+        "matrix": "IPS",
+        "response": 1,
+        "aspect": "16:9"
+      },
+      "compat": {},
+      "description": "Монитор AOC 24G2SPU 24\" 165 Гц с матрицей IPS, разрешением 1920×1080 и частотой 165 Гц.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0078",
+      "slug": "keychron-k8-pro-qmk-p0078",
+      "sku": "GF-10546",
+      "name": "Keychron K8 Pro QMK",
+      "brand": "Keychron",
+      "category": "peripherals",
+      "sub": "",
+      "price": 14900,
+      "oldPrice": null,
+      "purchasePrice": 11324,
+      "image": "/img/peripherals.webp",
+      "gallery": null,
+      "stock": 8,
+      "availability": {
+        "state": "in_stock",
+        "qty": 8,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Клавиатура",
+        "Bluetooth / USB-C",
+        "Гарантия 12 мес."
+      ],
+      "attrs": {
+        "brand": "Keychron",
+        "type": "Клавиатура",
+        "connection": "Bluetooth / USB-C"
+      },
+      "compat": {},
+      "description": "Keychron K8 Pro QMK — клавиатура для комфортного рабочего места. Доступна комплектация рабочих мест под ключ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0079",
+      "slug": "logitech-mx-master-3s-p0079",
+      "sku": "GF-10553",
+      "name": "Logitech MX Master 3S",
+      "brand": "Logitech",
+      "category": "peripherals",
+      "sub": "",
+      "price": 10900,
+      "oldPrice": null,
+      "purchasePrice": 8284,
+      "image": "/img/peripherals.webp",
+      "gallery": null,
+      "stock": 12,
+      "availability": {
+        "state": "in_stock",
+        "qty": 12,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": true,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Мышь",
+        "Bluetooth / Bolt",
+        "Гарантия 12 мес."
+      ],
+      "attrs": {
+        "brand": "Logitech",
+        "type": "Мышь",
+        "connection": "Bluetooth / Bolt"
+      },
+      "compat": {},
+      "description": "Logitech MX Master 3S — мышь для комфортного рабочего места. Доступна комплектация рабочих мест под ключ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0080",
+      "slug": "hyperx-cloud-iii-p0080",
+      "sku": "GF-10560",
+      "name": "HyperX Cloud III",
+      "brand": "HyperX",
+      "category": "peripherals",
+      "sub": "",
+      "price": 11900,
+      "oldPrice": null,
+      "purchasePrice": 9044,
+      "image": "/img/peripherals.webp",
+      "gallery": null,
+      "stock": 7,
+      "availability": {
+        "state": "in_stock",
+        "qty": 7,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Гарнитура",
+        "USB / 3.5 мм",
+        "Гарантия 12 мес."
+      ],
+      "attrs": {
+        "brand": "HyperX",
+        "type": "Гарнитура",
+        "connection": "USB / 3.5 мм"
+      },
+      "compat": {},
+      "description": "HyperX Cloud III — гарнитура для комфортного рабочего места. Доступна комплектация рабочих мест под ключ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0081",
+      "slug": "logitech-mx-keys-s-combo-p0081",
+      "sku": "GF-10567",
+      "name": "Logitech MX Keys S Combo",
+      "brand": "Logitech",
+      "category": "peripherals",
+      "sub": "",
+      "price": 19900,
+      "oldPrice": null,
+      "purchasePrice": 15124,
+      "image": "/img/peripherals.webp",
+      "gallery": null,
+      "stock": 4,
+      "availability": {
+        "state": "in_stock",
+        "qty": 4,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Комплект",
+        "Bluetooth / Bolt",
+        "Гарантия 12 мес."
+      ],
+      "attrs": {
+        "brand": "Logitech",
+        "type": "Комплект",
+        "connection": "Bluetooth / Bolt"
+      },
+      "compat": {},
+      "description": "Logitech MX Keys S Combo — комплект для комфортного рабочего места. Доступна комплектация рабочих мест под ключ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0082",
+      "slug": "elgato-stream-deck-mk-2-p0082",
+      "sku": "GF-10574",
+      "name": "Elgato Stream Deck MK.2",
+      "brand": "Elgato",
+      "category": "peripherals",
+      "sub": "",
+      "price": 16900,
+      "oldPrice": null,
+      "purchasePrice": 12844,
+      "image": "/img/peripherals.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Контроллер",
+        "USB-C",
+        "Гарантия 12 мес."
+      ],
+      "attrs": {
+        "brand": "Elgato",
+        "type": "Контроллер",
+        "connection": "USB-C"
+      },
+      "compat": {},
+      "description": "Elgato Stream Deck MK.2 — контроллер для комфортного рабочего места. Доступна комплектация рабочих мест под ключ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0083",
+      "slug": "anker-555-usb-c-hub-8-v-1-p0083",
+      "sku": "GF-10581",
+      "name": "Anker 555 USB-C Hub 8-в-1",
+      "brand": "Anker",
+      "category": "peripherals",
+      "sub": "",
+      "price": 6900,
+      "oldPrice": null,
+      "purchasePrice": 5244,
+      "image": "/img/peripherals.webp",
+      "gallery": null,
+      "stock": 10,
+      "availability": {
+        "state": "in_stock",
+        "qty": 10,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Хаб",
+        "USB-C",
+        "Гарантия 12 мес."
+      ],
+      "attrs": {
+        "brand": "Anker",
+        "type": "Хаб",
+        "connection": "USB-C"
+      },
+      "compat": {},
+      "description": "Anker 555 USB-C Hub 8-в-1 — хаб для комфортного рабочего места. Доступна комплектация рабочих мест под ключ.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0084",
+      "slug": "mikrotik-rb5009ug-s-in-p0084",
+      "sku": "GF-10588",
+      "name": "MikroTik RB5009UG+S+IN",
+      "brand": "MikroTik",
+      "category": "network",
+      "sub": "",
+      "price": 24900,
+      "oldPrice": null,
+      "purchasePrice": 18924,
+      "image": "/img/network.webp",
+      "gallery": null,
+      "stock": 5,
+      "availability": {
+        "state": "in_stock",
+        "qty": 5,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Маршрутизатор",
+        "8 порт.",
+        "10 Гбит/с"
+      ],
+      "attrs": {
+        "brand": "MikroTik",
+        "type": "Маршрутизатор",
+        "ports": 8,
+        "speed": "10 Гбит/с"
+      },
+      "compat": {},
+      "description": "MikroTik RB5009UG+S+IN. Поставляется для домашних и корпоративных сетей, возможна поставка партией по спецификации.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0085",
+      "slug": "ubiquiti-unifi-switch-24-poe-p0085",
+      "sku": "GF-10595",
+      "name": "Ubiquiti UniFi Switch 24 PoE",
+      "brand": "Ubiquiti",
+      "category": "network",
+      "sub": "",
+      "price": 39900,
+      "oldPrice": null,
+      "purchasePrice": 30324,
+      "image": "/img/network.webp",
+      "gallery": null,
+      "stock": 3,
+      "availability": {
+        "state": "in_stock",
+        "qty": 3,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Коммутатор",
+        "24 порт.",
+        "1 Гбит/с"
+      ],
+      "attrs": {
+        "brand": "Ubiquiti",
+        "type": "Коммутатор",
+        "ports": 24,
+        "speed": "1 Гбит/с"
+      },
+      "compat": {},
+      "description": "Ubiquiti UniFi Switch 24 PoE. Поставляется для домашних и корпоративных сетей, возможна поставка партией по спецификации.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0086",
+      "slug": "tp-link-archer-ax73-p0086",
+      "sku": "GF-10602",
+      "name": "TP-Link Archer AX73",
+      "brand": "TP-Link",
+      "category": "network",
+      "sub": "",
+      "price": 9900,
+      "oldPrice": null,
+      "purchasePrice": 7524,
+      "image": "/img/network.webp",
+      "gallery": null,
+      "stock": 9,
+      "availability": {
+        "state": "in_stock",
+        "qty": 9,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Wi-Fi роутер",
+        "5 порт.",
+        "1 Гбит/с"
+      ],
+      "attrs": {
+        "brand": "TP-Link",
+        "type": "Wi-Fi роутер",
+        "ports": 5,
+        "speed": "1 Гбит/с"
+      },
+      "compat": {},
+      "description": "TP-Link Archer AX73. Поставляется для домашних и корпоративных сетей, возможна поставка партией по спецификации.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    },
+    {
+      "id": "p0087",
+      "slug": "ubiquiti-u6-long-range-p0087",
+      "sku": "GF-10609",
+      "name": "Ubiquiti U6 Long-Range",
+      "brand": "Ubiquiti",
+      "category": "network",
+      "sub": "",
+      "price": 14900,
+      "oldPrice": null,
+      "purchasePrice": 11324,
+      "image": "/img/network.webp",
+      "gallery": null,
+      "stock": 6,
+      "availability": {
+        "state": "in_stock",
+        "qty": 6,
+        "supplierConfirmed": false,
+        "leadDays": 0
+      },
+      "rating": 4.7,
+      "reviewsCount": 12,
+      "isNew": false,
+      "isPopular": false,
+      "isSale": false,
+      "warrantyMonths": 12,
+      "shortSpecs": [
+        "Точка доступа",
+        "1 порт.",
+        "Wi-Fi 6"
+      ],
+      "attrs": {
+        "brand": "Ubiquiti",
+        "type": "Точка доступа",
+        "ports": 1,
+        "speed": "Wi-Fi 6"
+      },
+      "compat": {},
+      "description": "Ubiquiti U6 Long-Range. Поставляется для домашних и корпоративных сетей, возможна поставка партией по спецификации.",
+      "createdAt": "2026-09-01",
+      "supplier": "ООО «ТехноПоставка»"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "s1",
+      "name": "ООО «ТехноПоставка»",
+      "contact": "Ирина Ким",
+      "phone": "+7 (495) 700-11-20",
+      "email": "zakup@technopost.ru",
+      "terms": "Отсрочка 14 дней, доставка 2 дня",
+      "priceUpdated": "2026-12-10",
+      "leadDays": 2,
+      "skus": 2140
+    },
+    {
+      "id": "s2",
+      "name": "ООО «Компонент Групп»",
+      "contact": "Дмитрий Ларин",
+      "phone": "+7 (495) 700-45-12",
+      "email": "sales@component-group.ru",
+      "terms": "Предоплата, самовывоз",
+      "priceUpdated": "2026-12-08",
+      "leadDays": 1,
+      "skus": 980
+    },
+    {
+      "id": "s3",
+      "name": "ООО «Дистрибуция Плюс»",
+      "contact": "Ольга Ветрова",
+      "phone": "+7 (499) 320-18-90",
+      "email": "info@distri-plus.ru",
+      "terms": "Отсрочка 21 день",
+      "priceUpdated": "2026-12-12",
+      "leadDays": 4,
+      "skus": 1560
+    },
+    {
+      "id": "s4",
+      "name": "ООО «Сеть и Системы»",
+      "contact": "Павел Гущин",
+      "phone": "+7 (495) 118-70-33",
+      "email": "b2b@netsyst.ru",
+      "terms": "По договору, партии от 10 шт.",
+      "priceUpdated": "2026-12-05",
+      "leadDays": 7,
+      "skus": 420
+    }
+  ],
+  "articles": [
+    {
+      "id": "art1",
+      "slug": "kak-vybrat-processor-2026",
+      "title": "Как выбрать процессор в 2026 году: сокет, ядра и реальные задачи",
+      "category": "Обзоры",
+      "date": "2026-11-28",
+      "readTime": 8,
+      "image": "/img/cpu.webp",
+      "excerpt": "Разбираем, какие характеристики процессора действительно влияют на игры, монтаж и рабочие приложения, и как не ошибиться с платформой.",
+      "body": "<p>Выбор процессора начинается не с количества ядер, а с платформы. Сокет определяет, какие материнские платы и память вы сможете использовать сейчас и через несколько лет.</p><h2>Сокет и платформа</h2><p>Актуальные платформы — AM5 у AMD и LGA1851 / LGA1700 у Intel. AM5 обещает поддержку нескольких поколений процессоров, поэтому сборка на ней имеет понятный путь апгрейда. LGA1700 остаётся рациональным выбором для ограниченного бюджета из-за доступных плат и поддержки DDR4.</p><h2>Сколько нужно ядер</h2><p>Для игр достаточно 6–8 производительных ядер: важнее одноядерная частота и объём кэша. Для монтажа, 3D-рендеринга и компиляции имеет смысл смотреть в сторону 12–16 ядер. Офисные задачи уверенно закрываются 4–6 ядрами.</p><h2>Тепло и питание</h2><p>Процессоры с TDP 125 Вт и выше требуют серьёзного охлаждения и запаса по блоку питания. Наш конфигуратор автоматически подскажет, если выбранный кулер не рассчитан на тепловыделение процессора.</p><h2>Итог</h2><p>Определите задачи, бюджет и горизонт апгрейда — и подбирайте связку «процессор + плата + память» целиком, а не по отдельности.</p>"
+    },
+    {
+      "id": "art2",
+      "slug": "rtx-4070-super-protiv-rx-7900-xt",
+      "title": "RTX 4070 Super против RX 7900 XT: что выбрать для 1440p и 4K",
+      "category": "Сравнения",
+      "date": "2026-11-12",
+      "readTime": 6,
+      "image": "/img/gpu.webp",
+      "excerpt": "Сравниваем две популярные видеокарты по производительности, энергопотреблению и требованиям к корпусу и блоку питания.",
+      "body": "<p>Обе карты закрывают игры в 1440p, но подходят разным сценариям. Мы собрали ключевые отличия, которые важно учесть перед покупкой.</p><h2>Производительность</h2><p>RTX 4070 Super стабильна в 1440p и лучше подходит для трассировки лучей и работы с нейросетями. RX 7900 XT выигрывает в классической растеризации и имеет 20 ГБ видеопамяти — запас для тяжёлых текстур и 4K.</p><h2>Габариты и питание</h2><p>Длина карт 300–360 мм: проверьте доступное пространство в корпусе. Для старших моделей нужен блок питания от 750 Вт и разъём 12V-2x6 или три 8-pin.</p><h2>Что выбрать</h2><p>Для сбалансированной игровой сборки — 4070 Super. Для 4K и работы с большими объёмами видеопамяти — RX 7900 XT. В конфигураторе ГРАФИТ совместимость по длине и мощности проверяется автоматически.</p>"
+    },
+    {
+      "id": "art3",
+      "slug": "sborka-pk-do-150000",
+      "title": "Сборка ПК до 150 000 ₽: три конфигурации под разные задачи",
+      "category": "Подборки",
+      "date": "2026-10-30",
+      "readTime": 10,
+      "image": "/img/pc-gaming.webp",
+      "excerpt": "Экономичный, оптимальный и производительный вариант сборки с пояснениями, почему выбраны именно эти комплектующие.",
+      "body": "<p>Бюджет до 150 000 ₽ позволяет собрать систему, которая не потребует апгрейда несколько лет. Ниже — три логичных варианта распределения средств.</p><h2>Экономичный: упор на платформу</h2><p>Процессор начального среднего сегмента, 32 ГБ памяти и видеокарта уровня RTX 4060. Хороший старт с возможностью замены видеокарты через два года.</p><h2>Оптимальный: баланс</h2><p>Ryzen 7 7800X3D, RTX 4070 Super, 32 ГБ DDR5 и NVMe на 1 ТБ — самая популярная конфигурация для 1440p-гейминга.</p><h2>Производительный: запас на будущее</h2><p>Более мощный процессор, блок питания 850 Вт и корпус с запасом по длине видеокарты. Бюджет смещается в сторону платформы и охлаждения.</p><p>Не уверены в выборе? Отправьте заявку на индивидуальную сборку — подготовим 2–3 варианта под ваши задачи.</p>"
+    },
+    {
+      "id": "art4",
+      "slug": "apgrejd-starogo-pk",
+      "title": "Апгрейд старого ПК: с чего начать и что менять в первую очередь",
+      "category": "Рекомендации",
+      "date": "2026-10-08",
+      "readTime": 7,
+      "image": "/img/motherboard.webp",
+      "excerpt": "Порядок модернизации, при котором вложения дают заметный прирост, а старые комплектующие не остаются без дела.",
+      "body": "<p>Апгрейд — это подбор и замена комплектующих, а не ремонт. Правильная последовательность позволяет не менять всю систему целиком.</p><h2>Шаг 1. Диагностика платформы</h2><p>Зафиксируйте модель процессора, материнской платы, памяти и блока питания. От сокета и типа памяти зависит, что вообще можно установить.</p><h2>Шаг 2. Быстрый эффект</h2><p>Переход с HDD на NVMe SSD и увеличение объёма ОЗУ дают самый заметный прирост отзывчивости при минимальных затратах.</p><h2>Шаг 3. Видеокарта и питание</h2><p>Новая видеокарта часто требует замены БП и проверки длины. Мы подготовим три варианта: минимальный, оптимальный и максимальный в рамках бюджета.</p>"
+    },
+    {
+      "id": "art5",
+      "slug": "komplektaciya-ofisa",
+      "title": "Комплектация офиса: как составить спецификацию на 30 рабочих мест",
+      "category": "Для бизнеса",
+      "date": "2026-09-19",
+      "readTime": 9,
+      "image": "/img/pc-workstation.webp",
+      "excerpt": "Типовые роли сотрудников, единая платформа, сроки поставки и документы — чек-лист для корпоративного заказчика.",
+      "body": "<p>Корпоративная поставка отличается от розничной покупки требованиями к одинаковости конфигураций, срокам и документам.</p><h2>Разделите сотрудников на роли</h2><p>Обычно достаточно 2–3 типовых конфигураций: офисные места, рабочие станции для графики и машины разработчиков. Унификация упрощает обслуживание и гарантийный учёт.</p><h2>Спецификация и документы</h2><p>Пришлите спецификацию в Excel или PDF — мы подготовим коммерческое предложение, договор, счёт и закрывающие документы. Работаем с НДС и безналичной оплатой.</p><h2>Логистика</h2><p>Поставка партиями по согласованному графику, самовывоз со склада в Москве или доставка транспортной компанией в регионы.</p>"
+    }
+  ],
+  "settings": {
+    "brand": "ГРАФИТ",
+    "tagline": "Компьютерная техника. Индивидуальная комплектация. Собственные сборки.",
+    "city": "Москва",
+    "phone": "+7 (495) 120-40-60",
+    "phoneB2B": "+7 (495) 120-40-62",
+    "email": "info@grafit-pc.ru",
+    "emailB2B": "b2b@grafit-pc.ru",
+    "address": "Москва, ул. Электрозаводская, 21, стр. 3",
+    "hours": "Пн–Пт 10:00–20:00, Сб 11:00–18:00",
+    "heroTitle": "Компьютерная техника. Индивидуальная комплектация. Собственные сборки.",
+    "heroText": "Каталог комплектующих, готовые системы собственной сборки и персональный подбор конфигурации под ваши задачи и бюджет.",
+    "homeBlocks": {
+      "categories": true,
+      "ready": true,
+      "custom": true,
+      "popular": true,
+      "business": true,
+      "articles": true,
+      "advantages": true
+    },
+    "assemblyFee": 4900,
+    "deliveryMoscow": 490,
+    "promos": [
+      {
+        "code": "GRAFIT10",
+        "percent": 10,
+        "active": true
+      },
+      {
+        "code": "B2B5",
+        "percent": 5,
+        "active": true
+      }
+    ]
+  },
+  "statuses": [
+    "Новый заказ",
+    "Ожидает подтверждения",
+    "Ожидает оплаты",
+    "Оплачен",
+    "Комплектуется",
+    "Ожидает сборки",
+    "В сборке",
+    "На тестировании",
+    "Готов к выдаче",
+    "Передан в доставку",
+    "Выполнен",
+    "Отменён"
+  ],
+  "orders": [
+    {
+      "id": "o1",
+      "number": "GF-1041",
+      "userId": "u3",
+      "customer": {
+        "name": "Иван Петров",
+        "phone": "+7 (916) 555-22-11",
+        "email": "client@example.ru",
+        "city": "Москва",
+        "address": "ул. Тверская, 12, кв. 45"
+      },
+      "items": [
+        {
+          "productId": "p0004",
+          "name": "ГРАФИТ Game G72",
+          "sku": "GF-10028",
+          "price": 129900,
+          "qty": 1,
+          "image": "/img/pc-gaming.webp"
+        }
+      ],
+      "subtotal": 129900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 130390,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "В сборке",
+      "comment": "Позвонить за час до доставки",
+      "source": "Сайт / catalog",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-12-11T12:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-11T12:33:29.596Z",
+          "status": "Новый заказ"
+        },
+        {
+          "date": "2026-12-12T12:33:29.596Z",
+          "status": "Оплачен"
+        },
+        {
+          "date": "2026-12-13T08:33:29.596Z",
+          "status": "В сборке"
+        }
+      ]
+    },
+    {
+      "id": "o2",
+      "number": "GF-1040",
+      "userId": null,
+      "customer": {
+        "name": "ООО «Вектор»",
+        "phone": "+7 (495) 333-10-20",
+        "email": "zakup@vector.ru",
+        "city": "Москва",
+        "address": "Доставка по согласованию"
+      },
+      "items": [
+        {
+          "productId": "p0001",
+          "name": "ГРАФИТ Office S1",
+          "sku": "GF-10007",
+          "price": 42900,
+          "qty": 8,
+          "image": "/img/pc-office.webp"
+        }
+      ],
+      "subtotal": 343200,
+      "discount": 0,
+      "deliveryCost": 0,
+      "total": 343200,
+      "delivery": "Доставка по Москве",
+      "payment": "Оплата по счёту",
+      "status": "Комплектуется",
+      "comment": "B2B, нужны закрывающие документы",
+      "source": "Корпоративная заявка",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-09T12:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-09T12:33:29.596Z",
+          "status": "Новый заказ"
+        },
+        {
+          "date": "2026-12-10T12:33:29.596Z",
+          "status": "Комплектуется"
+        }
+      ]
+    },
+    {
+      "id": "o3",
+      "number": "GF-1039",
+      "userId": "u3",
+      "customer": {
+        "name": "Иван Петров",
+        "phone": "+7 (916) 555-22-11",
+        "email": "client@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0019",
+          "name": "GeForce RTX 4060 8 ГБ PALIT",
+          "sku": "GF-10133",
+          "price": 29900,
+          "qty": 1,
+          "image": "/img/gpu.webp"
+        }
+      ],
+      "subtotal": 69900,
+      "discount": 6990,
+      "deliveryCost": 0,
+      "total": 62910,
+      "delivery": "Самовывоз",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / поиск",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-11-19T12:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-19T12:33:29.596Z",
+          "status": "Новый заказ"
+        },
+        {
+          "date": "2026-11-22T12:33:29.596Z",
+          "status": "Выполнен"
+        }
+      ]
+    },
+    {
+      "id": "oh0",
+      "number": "GF-1000",
+      "userId": null,
+      "customer": {
+        "name": "Михаил Попов",
+        "phone": "+7 (916) 944-26-76",
+        "email": "client0@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0046",
+          "name": "Seagate BarraCuda 4 ТБ HDD",
+          "sku": "GF-10322",
+          "price": 9900,
+          "qty": 2,
+          "image": "/img/ssd.webp"
+        }
+      ],
+      "subtotal": 19800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 20290,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Готов к выдаче",
+      "comment": "",
+      "source": "Сайт / главная",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-14T10:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-14T10:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh1",
+      "number": "GF-1001",
+      "userId": null,
+      "customer": {
+        "name": "Михаил Попов",
+        "phone": "+7 (916) 759-11-31",
+        "email": "client1@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0012",
+          "name": "Intel Core i7-14700KF",
+          "sku": "GF-10084",
+          "price": 44900,
+          "qty": 2,
+          "image": "/img/cpu.webp"
+        }
+      ],
+      "subtotal": 89800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 90290,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Ожидает подтверждения",
+      "comment": "",
+      "source": "Сайт / поиск",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-11T22:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-11T22:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh2",
+      "number": "GF-1002",
+      "userId": null,
+      "customer": {
+        "name": "Роман Лебедев",
+        "phone": "+7 (916) 859-81-16",
+        "email": "client2@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 59"
+      },
+      "items": [
+        {
+          "productId": "p0032",
+          "name": "GIGABYTE B550M DS3H",
+          "sku": "GF-10224",
+          "price": 11900,
+          "qty": 1,
+          "image": "/img/motherboard.webp"
+        }
+      ],
+      "subtotal": 11900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 12390,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "В сборке",
+      "comment": "",
+      "source": "Сайт / каталог",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-28T12:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-28T12:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh3",
+      "number": "GF-1003",
+      "userId": null,
+      "customer": {
+        "name": "Артём Смирнов",
+        "phone": "+7 (916) 872-14-26",
+        "email": "client3@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 56"
+      },
+      "items": [
+        {
+          "productId": "p0036",
+          "name": "G.Skill Ripjaws S5 32 ГБ DDR5-6000",
+          "sku": "GF-10252",
+          "price": 13900,
+          "qty": 1,
+          "image": "/img/ram.webp"
+        }
+      ],
+      "subtotal": 13900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 14390,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Новый заказ",
+      "comment": "",
+      "source": "Повторный заказ",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-03T11:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-03T11:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh4",
+      "number": "GF-1004",
+      "userId": null,
+      "customer": {
+        "name": "ООО «Прогресс»",
+        "phone": "+7 (916) 879-13-20",
+        "email": "client4@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 45"
+      },
+      "items": [
+        {
+          "productId": "p0034",
+          "name": "Kingston FURY Beast 16 ГБ DDR4-3200",
+          "sku": "GF-10238",
+          "price": 4900,
+          "qty": 2,
+          "image": "/img/ram.webp"
+        }
+      ],
+      "subtotal": 9800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 10290,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "Готов к выдаче",
+      "comment": "",
+      "source": "Повторный заказ",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-11-13T17:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-13T17:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh5",
+      "number": "GF-1005",
+      "userId": null,
+      "customer": {
+        "name": "ООО «Прогресс»",
+        "phone": "+7 (916) 588-37-90",
+        "email": "client5@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 72"
+      },
+      "items": [
+        {
+          "productId": "p0052",
+          "name": "Thermaltake Toughpower 1200 Вт",
+          "sku": "GF-10364",
+          "price": 26900,
+          "qty": 1,
+          "image": "/img/psu.webp"
+        }
+      ],
+      "subtotal": 26900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 27390,
+      "delivery": "Самовывоз",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / каталог",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-12-02T23:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-02T23:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh6",
+      "number": "GF-1006",
+      "userId": null,
+      "customer": {
+        "name": "Мария Новикова",
+        "phone": "+7 (916) 971-26-44",
+        "email": "client6@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0066",
+          "name": "Lian Li UNI FAN SL-Infinity 140 мм",
+          "sku": "GF-10462",
+          "price": 5900,
+          "qty": 2,
+          "image": "/img/cooling.webp"
+        }
+      ],
+      "subtotal": 11800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 12290,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Конфигуратор",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-19T04:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-19T04:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh7",
+      "number": "GF-1007",
+      "userId": null,
+      "customer": {
+        "name": "ООО «Прогресс»",
+        "phone": "+7 (916) 241-71-63",
+        "email": "client7@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0067",
+          "name": "ASUS Vivobook 16 M1605",
+          "sku": "GF-10469",
+          "price": 64900,
+          "qty": 1,
+          "image": "/img/laptop.webp"
+        }
+      ],
+      "subtotal": 64900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 65390,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Повторный заказ",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-14T00:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-14T00:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh8",
+      "number": "GF-1008",
+      "userId": null,
+      "customer": {
+        "name": "Дмитрий Кузнецов",
+        "phone": "+7 (916) 248-81-91",
+        "email": "client8@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 55"
+      },
+      "items": [
+        {
+          "productId": "p0024",
+          "name": "GeForce RTX 5070 12 ГБ ASUS",
+          "sku": "GF-10168",
+          "price": 79900,
+          "qty": 2,
+          "image": "/img/gpu.webp"
+        }
+      ],
+      "subtotal": 159800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 160290,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "На тестировании",
+      "comment": "",
+      "source": "Повторный заказ",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-09T09:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-09T09:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh9",
+      "number": "GF-1009",
+      "userId": null,
+      "customer": {
+        "name": "Дмитрий Кузнецов",
+        "phone": "+7 (916) 977-74-75",
+        "email": "client9@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0075",
+          "name": "Dell UltraSharp U2723QE 27\" 4K",
+          "sku": "GF-10525",
+          "price": 59900,
+          "qty": 1,
+          "image": "/img/monitor.webp"
+        }
+      ],
+      "subtotal": 59900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 60390,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Повторный заказ",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-12-05T05:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-05T05:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh10",
+      "number": "GF-1010",
+      "userId": null,
+      "customer": {
+        "name": "ООО «Логика»",
+        "phone": "+7 (916) 300-58-67",
+        "email": "client10@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0007",
+          "name": "ГРАФИТ Workstation W12",
+          "sku": "GF-10049",
+          "price": 249900,
+          "qty": 1,
+          "image": "/img/pc-workstation.webp"
+        }
+      ],
+      "subtotal": 249900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 250390,
+      "delivery": "Самовывоз",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Корпоративная заявка",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-25T01:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-25T01:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh11",
+      "number": "GF-1011",
+      "userId": null,
+      "customer": {
+        "name": "Дмитрий Кузнецов",
+        "phone": "+7 (916) 839-60-25",
+        "email": "client11@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0085",
+          "name": "Ubiquiti UniFi Switch 24 PoE",
+          "sku": "GF-10595",
+          "price": 39900,
+          "qty": 1,
+          "image": "/img/network.webp"
+        }
+      ],
+      "subtotal": 39900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 40390,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Конфигуратор",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-11-19T22:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-19T22:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh12",
+      "number": "GF-1012",
+      "userId": null,
+      "customer": {
+        "name": "Роман Лебедев",
+        "phone": "+7 (916) 811-87-51",
+        "email": "client12@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 11"
+      },
+      "items": [
+        {
+          "productId": "p0042",
+          "name": "WD SN850X 2 ТБ NVMe",
+          "sku": "GF-10294",
+          "price": 17900,
+          "qty": 2,
+          "image": "/img/ssd.webp"
+        }
+      ],
+      "subtotal": 35800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 36290,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Конфигуратор",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-11-21T20:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-21T20:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh13",
+      "number": "GF-1013",
+      "userId": null,
+      "customer": {
+        "name": "Екатерина Волкова",
+        "phone": "+7 (916) 237-23-47",
+        "email": "client13@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0051",
+          "name": "MSI MPG A1000G 1000 Вт",
+          "sku": "GF-10357",
+          "price": 18900,
+          "qty": 2,
+          "image": "/img/psu.webp"
+        }
+      ],
+      "subtotal": 37800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 38290,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Корпоративная заявка",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-23T11:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-23T11:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh14",
+      "number": "GF-1014",
+      "userId": null,
+      "customer": {
+        "name": "Дмитрий Кузнецов",
+        "phone": "+7 (916) 992-26-43",
+        "email": "client14@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0037",
+          "name": "Kingston FURY Beast 32 ГБ DDR5-5600",
+          "sku": "GF-10259",
+          "price": 11900,
+          "qty": 2,
+          "image": "/img/ram.webp"
+        }
+      ],
+      "subtotal": 23800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 24290,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / каталог",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-12-09T22:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-09T22:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh15",
+      "number": "GF-1015",
+      "userId": null,
+      "customer": {
+        "name": "Екатерина Волкова",
+        "phone": "+7 (916) 669-94-61",
+        "email": "client15@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 43"
+      },
+      "items": [
+        {
+          "productId": "p0007",
+          "name": "ГРАФИТ Workstation W12",
+          "sku": "GF-10049",
+          "price": 249900,
+          "qty": 1,
+          "image": "/img/pc-workstation.webp"
+        }
+      ],
+      "subtotal": 249900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 250390,
+      "delivery": "Самовывоз",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Повторный заказ",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-15T07:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-15T07:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh16",
+      "number": "GF-1016",
+      "userId": null,
+      "customer": {
+        "name": "Роман Лебедев",
+        "phone": "+7 (916) 657-37-73",
+        "email": "client16@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0073",
+          "name": "LG UltraGear 27GP850 27\" 180 Гц",
+          "sku": "GF-10511",
+          "price": 34900,
+          "qty": 1,
+          "image": "/img/monitor.webp"
+        }
+      ],
+      "subtotal": 34900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 35390,
+      "delivery": "Самовывоз",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Конфигуратор",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-11-16T05:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-16T05:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh17",
+      "number": "GF-1017",
+      "userId": null,
+      "customer": {
+        "name": "Екатерина Волкова",
+        "phone": "+7 (916) 715-14-19",
+        "email": "client17@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 54"
+      },
+      "items": [
+        {
+          "productId": "p0024",
+          "name": "GeForce RTX 5070 12 ГБ ASUS",
+          "sku": "GF-10168",
+          "price": 79900,
+          "qty": 1,
+          "image": "/img/gpu.webp"
+        }
+      ],
+      "subtotal": 79900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 80390,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / главная",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-19T12:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-19T12:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh18",
+      "number": "GF-1018",
+      "userId": null,
+      "customer": {
+        "name": "ООО «Логика»",
+        "phone": "+7 (916) 142-30-73",
+        "email": "client18@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0045",
+          "name": "Samsung 870 EVO 1 ТБ SATA",
+          "sku": "GF-10315",
+          "price": 8900,
+          "qty": 1,
+          "image": "/img/ssd.webp"
+        }
+      ],
+      "subtotal": 8900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 9390,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / поиск",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-15T19:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-15T19:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh19",
+      "number": "GF-1019",
+      "userId": null,
+      "customer": {
+        "name": "Анастасия Соколова",
+        "phone": "+7 (916) 893-80-21",
+        "email": "client19@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 23"
+      },
+      "items": [
+        {
+          "productId": "p0081",
+          "name": "Logitech MX Keys S Combo",
+          "sku": "GF-10567",
+          "price": 19900,
+          "qty": 1,
+          "image": "/img/peripherals.webp"
+        }
+      ],
+      "subtotal": 19900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 20390,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Корпоративная заявка",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-11-30T06:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-30T06:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh20",
+      "number": "GF-1020",
+      "userId": null,
+      "customer": {
+        "name": "Екатерина Волкова",
+        "phone": "+7 (916) 303-18-84",
+        "email": "client20@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 53"
+      },
+      "items": [
+        {
+          "productId": "p0055",
+          "name": "Lian Li Lancool 216",
+          "sku": "GF-10385",
+          "price": 11900,
+          "qty": 1,
+          "image": "/img/case.webp"
+        }
+      ],
+      "subtotal": 11900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 12390,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / каталог",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-28T06:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-28T06:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh21",
+      "number": "GF-1021",
+      "userId": null,
+      "customer": {
+        "name": "Ольга Иванова",
+        "phone": "+7 (916) 140-34-98",
+        "email": "client21@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0059",
+          "name": "Deepcool AK620 Digital",
+          "sku": "GF-10413",
+          "price": 6900,
+          "qty": 1,
+          "image": "/img/cooling.webp"
+        }
+      ],
+      "subtotal": 6900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 7390,
+      "delivery": "Самовывоз",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / главная",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-30T22:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-30T22:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh22",
+      "number": "GF-1022",
+      "userId": null,
+      "customer": {
+        "name": "Ольга Иванова",
+        "phone": "+7 (916) 624-24-66",
+        "email": "client22@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0009",
+          "name": "Intel Core i3-14100",
+          "sku": "GF-10063",
+          "price": 14900,
+          "qty": 1,
+          "image": "/img/cpu.webp"
+        }
+      ],
+      "subtotal": 14900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 15390,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / главная",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-12-08T22:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-08T22:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh23",
+      "number": "GF-1023",
+      "userId": null,
+      "customer": {
+        "name": "Артём Смирнов",
+        "phone": "+7 (916) 827-10-88",
+        "email": "client23@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 7"
+      },
+      "items": [
+        {
+          "productId": "p0062",
+          "name": "Corsair iCUE H150i Elite",
+          "sku": "GF-10434",
+          "price": 18900,
+          "qty": 1,
+          "image": "/img/cooling.webp"
+        }
+      ],
+      "subtotal": 18900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 19390,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / главная",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-23T05:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-23T05:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh24",
+      "number": "GF-1024",
+      "userId": null,
+      "customer": {
+        "name": "Роман Лебедев",
+        "phone": "+7 (916) 302-95-24",
+        "email": "client24@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0074",
+          "name": "ASUS ROG Swift PG32UCDM 32\" OLED",
+          "sku": "GF-10518",
+          "price": 119900,
+          "qty": 1,
+          "image": "/img/monitor.webp"
+        }
+      ],
+      "subtotal": 119900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 120390,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Конфигуратор",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-12-11T01:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-11T01:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh25",
+      "number": "GF-1025",
+      "userId": null,
+      "customer": {
+        "name": "Екатерина Волкова",
+        "phone": "+7 (916) 125-32-45",
+        "email": "client25@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 34"
+      },
+      "items": [
+        {
+          "productId": "p0008",
+          "name": "ГРАФИТ Workstation W4",
+          "sku": "GF-10056",
+          "price": 119900,
+          "qty": 1,
+          "image": "/img/pc-office.webp"
+        }
+      ],
+      "subtotal": 119900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 120390,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Корпоративная заявка",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-05T07:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-05T07:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh26",
+      "number": "GF-1026",
+      "userId": null,
+      "customer": {
+        "name": "Михаил Попов",
+        "phone": "+7 (916) 580-87-58",
+        "email": "client26@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 58"
+      },
+      "items": [
+        {
+          "productId": "p0050",
+          "name": "Seasonic Focus GX-850 850 Вт",
+          "sku": "GF-10350",
+          "price": 14900,
+          "qty": 2,
+          "image": "/img/psu.webp"
+        }
+      ],
+      "subtotal": 29800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 30290,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / главная",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-15T01:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-15T01:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh27",
+      "number": "GF-1027",
+      "userId": null,
+      "customer": {
+        "name": "Роман Лебедев",
+        "phone": "+7 (916) 962-73-72",
+        "email": "client27@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0021",
+          "name": "GeForce RTX 4070 Super 12 ГБ ASUS",
+          "sku": "GF-10147",
+          "price": 69900,
+          "qty": 2,
+          "image": "/img/gpu.webp"
+        }
+      ],
+      "subtotal": 139800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 140290,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Корпоративная заявка",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-18T23:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-18T23:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh28",
+      "number": "GF-1028",
+      "userId": null,
+      "customer": {
+        "name": "Екатерина Волкова",
+        "phone": "+7 (916) 113-63-70",
+        "email": "client28@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0022",
+          "name": "GeForce RTX 4070 Ti Super 16 ГБ MSI",
+          "sku": "GF-10154",
+          "price": 94900,
+          "qty": 2,
+          "image": "/img/gpu.webp"
+        }
+      ],
+      "subtotal": 189800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 190290,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / поиск",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-09T01:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-09T01:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh29",
+      "number": "GF-1029",
+      "userId": null,
+      "customer": {
+        "name": "Роман Лебедев",
+        "phone": "+7 (916) 941-88-65",
+        "email": "client29@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0047",
+          "name": "WD Red Plus 8 ТБ HDD",
+          "sku": "GF-10329",
+          "price": 19900,
+          "qty": 1,
+          "image": "/img/ssd.webp"
+        }
+      ],
+      "subtotal": 19900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 20390,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Конфигуратор",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-12-06T01:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-06T01:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh30",
+      "number": "GF-1030",
+      "userId": null,
+      "customer": {
+        "name": "Мария Новикова",
+        "phone": "+7 (916) 994-56-88",
+        "email": "client30@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0028",
+          "name": "MSI PRO B760-P WIFI DDR5",
+          "sku": "GF-10196",
+          "price": 21900,
+          "qty": 2,
+          "image": "/img/motherboard.webp"
+        }
+      ],
+      "subtotal": 43800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 44290,
+      "delivery": "Самовывоз",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / главная",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-11-21T20:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-21T20:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh31",
+      "number": "GF-1031",
+      "userId": null,
+      "customer": {
+        "name": "Дмитрий Кузнецов",
+        "phone": "+7 (916) 684-44-95",
+        "email": "client31@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0086",
+          "name": "TP-Link Archer AX73",
+          "sku": "GF-10602",
+          "price": 9900,
+          "qty": 1,
+          "image": "/img/network.webp"
+        }
+      ],
+      "subtotal": 9900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 10390,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / поиск",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-12-09T03:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-09T03:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh32",
+      "number": "GF-1032",
+      "userId": null,
+      "customer": {
+        "name": "Екатерина Волкова",
+        "phone": "+7 (916) 419-85-91",
+        "email": "client32@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 10"
+      },
+      "items": [
+        {
+          "productId": "p0048",
+          "name": "be quiet! Pure Power 12 M 650 Вт",
+          "sku": "GF-10336",
+          "price": 8900,
+          "qty": 2,
+          "image": "/img/psu.webp"
+        }
+      ],
+      "subtotal": 17800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 18290,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Конфигуратор",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-10T20:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-10T20:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh33",
+      "number": "GF-1033",
+      "userId": null,
+      "customer": {
+        "name": "Анастасия Соколова",
+        "phone": "+7 (916) 438-32-61",
+        "email": "client33@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 17"
+      },
+      "items": [
+        {
+          "productId": "p0008",
+          "name": "ГРАФИТ Workstation W4",
+          "sku": "GF-10056",
+          "price": 119900,
+          "qty": 1,
+          "image": "/img/pc-office.webp"
+        }
+      ],
+      "subtotal": 119900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 120390,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Повторный заказ",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-03T23:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-03T23:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh34",
+      "number": "GF-1034",
+      "userId": null,
+      "customer": {
+        "name": "Анастасия Соколова",
+        "phone": "+7 (916) 598-92-96",
+        "email": "client34@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0086",
+          "name": "TP-Link Archer AX73",
+          "sku": "GF-10602",
+          "price": 9900,
+          "qty": 2,
+          "image": "/img/network.webp"
+        }
+      ],
+      "subtotal": 19800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 20290,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Конфигуратор",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-29T17:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-29T17:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh35",
+      "number": "GF-1035",
+      "userId": null,
+      "customer": {
+        "name": "Екатерина Волкова",
+        "phone": "+7 (916) 875-44-15",
+        "email": "client35@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 59"
+      },
+      "items": [
+        {
+          "productId": "p0076",
+          "name": "LG UltraWide 34WN80C 34\"",
+          "sku": "GF-10532",
+          "price": 64900,
+          "qty": 1,
+          "image": "/img/monitor.webp"
+        }
+      ],
+      "subtotal": 64900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 65390,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "Ожидает оплаты",
+      "comment": "",
+      "source": "Сайт / каталог",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-11-14T03:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-14T03:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh36",
+      "number": "GF-1036",
+      "userId": null,
+      "customer": {
+        "name": "ООО «Логика»",
+        "phone": "+7 (916) 224-46-42",
+        "email": "client36@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 6"
+      },
+      "items": [
+        {
+          "productId": "p0018",
+          "name": "AMD Ryzen 9 7950X",
+          "sku": "GF-10126",
+          "price": 56900,
+          "qty": 1,
+          "image": "/img/cpu.webp"
+        }
+      ],
+      "subtotal": 56900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 57390,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Ожидает подтверждения",
+      "comment": "",
+      "source": "Сайт / каталог",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-12-08T23:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-08T23:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh37",
+      "number": "GF-1037",
+      "userId": null,
+      "customer": {
+        "name": "Михаил Попов",
+        "phone": "+7 (916) 361-64-11",
+        "email": "client37@example.ru",
+        "city": "Москва",
+        "address": "Самовывоз"
+      },
+      "items": [
+        {
+          "productId": "p0010",
+          "name": "Intel Core i5-14400F",
+          "sku": "GF-10070",
+          "price": 22900,
+          "qty": 1,
+          "image": "/img/cpu.webp"
+        }
+      ],
+      "subtotal": 22900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 23390,
+      "delivery": "Самовывоз",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Сайт / каталог",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-29T22:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-29T22:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh38",
+      "number": "GF-1038",
+      "userId": null,
+      "customer": {
+        "name": "ООО «Прогресс»",
+        "phone": "+7 (916) 485-49-92",
+        "email": "client38@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 61"
+      },
+      "items": [
+        {
+          "productId": "p0034",
+          "name": "Kingston FURY Beast 16 ГБ DDR4-3200",
+          "sku": "GF-10238",
+          "price": 4900,
+          "qty": 2,
+          "image": "/img/ram.webp"
+        }
+      ],
+      "subtotal": 9800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 10290,
+      "delivery": "Доставка по Москве",
+      "payment": "СБП",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Повторный заказ",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-11-25T18:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-25T18:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh39",
+      "number": "GF-1039",
+      "userId": null,
+      "customer": {
+        "name": "Мария Новикова",
+        "phone": "+7 (916) 130-27-24",
+        "email": "client39@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 73"
+      },
+      "items": [
+        {
+          "productId": "p0067",
+          "name": "ASUS Vivobook 16 M1605",
+          "sku": "GF-10469",
+          "price": 64900,
+          "qty": 1,
+          "image": "/img/laptop.webp"
+        }
+      ],
+      "subtotal": 64900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 65390,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Корпоративная заявка",
+      "manager": "Мария Ковалёва",
+      "createdAt": "2026-11-29T08:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-11-29T08:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh40",
+      "number": "GF-1040",
+      "userId": null,
+      "customer": {
+        "name": "ООО «Прогресс»",
+        "phone": "+7 (916) 107-12-66",
+        "email": "client40@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 6"
+      },
+      "items": [
+        {
+          "productId": "p0013",
+          "name": "Intel Core i9-14900K",
+          "sku": "GF-10091",
+          "price": 59900,
+          "qty": 1,
+          "image": "/img/cpu.webp"
+        }
+      ],
+      "subtotal": 59900,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 60390,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Повторный заказ",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-05T18:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-05T18:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "oh41",
+      "number": "GF-1041",
+      "userId": null,
+      "customer": {
+        "name": "Роман Лебедев",
+        "phone": "+7 (916) 608-55-96",
+        "email": "client41@example.ru",
+        "city": "Москва",
+        "address": "ул. Ленина, 10"
+      },
+      "items": [
+        {
+          "productId": "p0062",
+          "name": "Corsair iCUE H150i Elite",
+          "sku": "GF-10434",
+          "price": 18900,
+          "qty": 2,
+          "image": "/img/cooling.webp"
+        }
+      ],
+      "subtotal": 37800,
+      "discount": 0,
+      "deliveryCost": 490,
+      "total": 38290,
+      "delivery": "Самовывоз",
+      "payment": "Банковская карта онлайн",
+      "status": "Выполнен",
+      "comment": "",
+      "source": "Корпоративная заявка",
+      "manager": "Алексей Соколов",
+      "createdAt": "2026-12-06T10:33:29.596Z",
+      "history": [
+        {
+          "date": "2026-12-06T10:33:29.596Z",
+          "status": "Новый заказ"
+        }
+      ]
+    }
+  ],
+  "orderCounter": 1042,
+  "requests": [
+    {
+      "id": "r1",
+      "type": "build",
+      "status": "В работе",
+      "createdAt": "2026-12-12T12:33:29.596Z",
+      "payload": {
+        "name": "Анна",
+        "phone": "+7 (903) 111-22-33",
+        "email": "anna@mail.ru",
+        "budget": "120 000 – 150 000 ₽",
+        "purpose": "Монтаж видео",
+        "cpu": "Intel",
+        "oldParts": "Корпус Fractal Design",
+        "wishes": "Тихая система, без подсветки",
+        "comment": "Нужен акцент на быстрый NVMe"
+      },
+      "manager": "Мария Ковалёва",
+      "comments": "Связались, готовим 3 варианта",
+      "files": []
+    },
+    {
+      "id": "r2",
+      "type": "upgrade",
+      "status": "Новая",
+      "createdAt": "2026-12-13T09:33:29.596Z",
+      "payload": {
+        "name": "Сергей",
+        "phone": "+7 (916) 777-88-99",
+        "email": "s@example.ru",
+        "cpu": "Intel Core i5-8400",
+        "gpu": "GTX 1060 6 ГБ",
+        "motherboard": "ASUS B360M",
+        "ram": "16 ГБ DDR4",
+        "storage": "256 ГБ SSD + 1 ТБ HDD",
+        "psu": "500 Вт",
+        "case": "Cooler Master",
+        "budget": "до 60 000 ₽",
+        "goal": "Игры в Full HD",
+        "comment": "Хочу оставить корпус"
+      },
+      "manager": "",
+      "comments": "",
+      "files": []
+    },
+    {
+      "id": "r3",
+      "type": "business",
+      "status": "Ожидает ответа",
+      "createdAt": "2026-12-08T12:33:29.596Z",
+      "payload": {
+        "company": "ООО «Альфа Консалт»",
+        "inn": "7701234567",
+        "contact": "Елена Миронова",
+        "phone": "+7 (495) 200-11-22",
+        "email": "e.mironova@alpha.ru",
+        "qty": "35",
+        "equipment": "Офисные ПК, мониторы, периферия",
+        "budget": "2 500 000 ₽",
+        "deadline": "Январь 2027",
+        "comment": "Нужно КП и график поставки"
+      },
+      "manager": "Алексей Соколов",
+      "comments": "Запрошена спецификация",
+      "files": []
+    }
+  ],
+  "configurations": [
+    {
+      "id": "cfg-demo",
+      "name": "Игровая сборка 1440p",
+      "userId": "u3",
+      "createdAt": "2026-12-03T12:33:29.596Z",
+      "items": {
+        "cpu": "p0017",
+        "motherboard": "p0030",
+        "gpu": "p0021",
+        "ram": "p0036",
+        "storage": "p0041",
+        "psu": "p0049",
+        "case": "p0055",
+        "cooling": "p0059",
+        "fans": "p0064"
+      },
+      "assembly": true
+    }
+  ]
+}
