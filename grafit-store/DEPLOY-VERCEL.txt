@@ -1,0 +1,54 @@
+ГРАФИТ — как задеплоить на Vercel
+=================================
+
+0. ВАЖНО: этот проект — обычный Node-сервер. На Vercel он работает через
+   serverless-адаптер (vercel.json + api/index.js). Без этих файлов будет
+   ошибка FUNCTION_INVOCATION_FAILED.
+
+1. В ПАПКЕ ПРОЕКТА ДОЛЖНЫ ЛЕЖАТЬ (именно в корне репозитория GitHub):
+
+      vercel.json
+      api/index.js
+      server.js
+      package.json
+      data/db.json
+      data/shell.js
+      public/index.html
+      public/styles.css
+      public/js/
+      public/img/
+
+   Если всё лежит внутри папки grafit-store/ — либо перенесите файлы
+   в корень репозитория, либо укажите в Vercel:
+   Settings -> General -> Root Directory = grafit-store
+
+2. В PowerShell:
+
+      cd "C:\Users\Пакость\Desktop\Новая папка (3)\grafit-store"
+      git add .
+      git commit -m "Fix Vercel adapter"
+      git push
+
+3. В Vercel: Deployments -> дождаться нового деплоя (Ready).
+   Если деплой не стартовал автоматически: нажмите Redeploy
+   и ОБЯЗАТЕЛЬНО снимите галочку "Use existing Build Cache".
+
+4. Проверьте в браузере (это самый быстрый способ понять, в чём дело):
+
+      https://<ваш-домен>.vercel.app/api/health
+
+   Должен вернуться JSON: {"ok":true,"mode":"vercel-serverless", ...}
+   Если JSON есть — функция жива. Если нет — смотрите
+   Deployments -> <деплой> -> Functions -> Logs.
+
+5. Потом откройте главную страницу. Если белый экран — проверьте
+   https://<ваш-домен>.vercel.app/styles.css (должен отдать CSS, не 404).
+
+------------------------------------------------------------------
+ОГРАНИЧЕНИЕ VERCEL
+Файловая система функции доступна только для чтения. Заказы, заявки,
+корзина, сессии и загрузки пишутся в /tmp и СБРАСЫВАЮТСЯ при холодном
+старте. Для полноценной работы корзины/админки используйте Render.com,
+Railway, Fly.io или VPS (там `npm start` работает обычным процессом),
+либо подключите PostgreSQL + S3.
+------------------------------------------------------------------

@@ -44,7 +44,13 @@
       "passwordHash": "0f6d3e568ceecef5ff8046653131960a55b71cab4500bd0cbb34ec6308de664674296f0f75249557d073d7ebe9fb8eeedf0a8e1c844cda2e194c0811a8418aed"
     }
   ],
-  "sessions": [],
+  "sessions": [
+    {
+      "token": "s_a73b7da91fd36f446d2a08fddbdc78ec0e01",
+      "userId": "u1",
+      "expiresAt": 1798380128603
+    }
+  ],
   "categories": [
     {
       "id": "pc",
@@ -1457,10 +1463,10 @@
       "purchasePrice": 31844,
       "image": "/img/cpu.webp",
       "gallery": null,
-      "stock": 5,
+      "stock": 1,
       "availability": {
         "state": "in_stock",
-        "qty": 5,
+        "qty": 1,
         "supplierConfirmed": false,
         "leadDays": 0
       },
@@ -5081,6 +5087,92 @@
   ],
   "orders": [
     {
+      "id": "o7bc31c8b0df0",
+      "number": "GF-1043",
+      "accessToken": "d63d0b07f816",
+      "userId": null,
+      "customer": {
+        "name": "Тестовый Покупатель",
+        "phone": "+7 (999) 111-22-33",
+        "email": "domtest@example.ru",
+        "city": "Москва",
+        "address": "ул. Тестовая, 5"
+      },
+      "items": [
+        {
+          "productId": "p0017",
+          "name": "AMD Ryzen 7 7800X3D",
+          "sku": "GF-10119",
+          "price": 41900,
+          "purchasePrice": 31844,
+          "qty": 2,
+          "image": "/img/cpu.webp"
+        }
+      ],
+      "subtotal": 83800,
+      "discount": 0,
+      "promo": "",
+      "deliveryCost": 490,
+      "total": 84290,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Новый заказ",
+      "comment": "",
+      "source": "Сайт / оформление заказа",
+      "manager": "",
+      "configId": null,
+      "createdAt": "2026-12-13T14:02:06.808Z",
+      "history": [
+        {
+          "date": "2026-12-13T14:02:06.808Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
+      "id": "ob61b2f631ff7",
+      "number": "GF-1042",
+      "accessToken": "f72eff27c00a",
+      "userId": null,
+      "customer": {
+        "name": "Тестовый Покупатель",
+        "phone": "+7 (999) 111-22-33",
+        "email": "domtest@example.ru",
+        "city": "Москва",
+        "address": "ул. Тестовая, 5"
+      },
+      "items": [
+        {
+          "productId": "p0017",
+          "name": "AMD Ryzen 7 7800X3D",
+          "sku": "GF-10119",
+          "price": 41900,
+          "purchasePrice": 31844,
+          "qty": 2,
+          "image": "/img/cpu.webp"
+        }
+      ],
+      "subtotal": 83800,
+      "discount": 0,
+      "promo": "",
+      "deliveryCost": 490,
+      "total": 84290,
+      "delivery": "Доставка по Москве",
+      "payment": "Банковская карта онлайн",
+      "status": "Новый заказ",
+      "comment": "",
+      "source": "Сайт / оформление заказа",
+      "manager": "",
+      "configId": null,
+      "createdAt": "2026-12-13T14:01:42.083Z",
+      "history": [
+        {
+          "date": "2026-12-13T14:01:42.083Z",
+          "status": "Новый заказ"
+        }
+      ]
+    },
+    {
       "id": "o1",
       "number": "GF-1041",
       "userId": "u3",
@@ -6852,8 +6944,52 @@
       ]
     }
   ],
-  "orderCounter": 1042,
+  "orderCounter": 1044,
   "requests": [
+    {
+      "id": "r862d6caa5b5c",
+      "type": "build",
+      "status": "Новая",
+      "createdAt": "2026-12-13T14:02:07.625Z",
+      "payload": {
+        "budget": "до 60 000 ₽",
+        "purpose": "Домашний компьютер",
+        "priorities": "",
+        "cpu": "",
+        "oldParts": "",
+        "wishes": "",
+        "comment": "",
+        "name": "Тест",
+        "phone": "+7 (999) 222-33-44",
+        "email": "test@example.ru"
+      },
+      "files": [],
+      "source": "Сайт / /custom-build",
+      "manager": "",
+      "comments": ""
+    },
+    {
+      "id": "r804bea18160a",
+      "type": "build",
+      "status": "Новая",
+      "createdAt": "2026-12-13T14:01:42.908Z",
+      "payload": {
+        "budget": "до 60 000 ₽",
+        "purpose": "Домашний компьютер",
+        "priorities": "",
+        "cpu": "",
+        "oldParts": "",
+        "wishes": "",
+        "comment": "",
+        "name": "Тест",
+        "phone": "+7 (999) 222-33-44",
+        "email": "test@example.ru"
+      },
+      "files": [],
+      "source": "Сайт / /custom-build",
+      "manager": "",
+      "comments": ""
+    },
     {
       "id": "r1",
       "type": "build",

@@ -4,17 +4,40 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const crypto = require('crypto');
 
+/* On Vercel the code is bundled into a single file, so __dirname may point
+   somewhere unexpected. Resolve the project root from several candidates. */
+const IS_VERCEL = !!process.env.VERCEL || !!process.env.NOW_REGION;
+function resolveDir(rel, marker) {
+  const candidates = [path.join(__dirname, rel), path.join(process.cwd(), rel), path.join(__dirname, '..', rel)];
+  const found = candidates.find(p => !marker || fs.existsSync(path.join(p, marker)));
+  return found || path.join(__dirname, rel);
+}
 const ROOT = __dirname;
-const PUBLIC = path.join(ROOT, 'public');
-const UPLOADS = path.join(ROOT, 'uploads');
-const DB_PATH = path.join(ROOT, 'data', 'db.json');
+const PUBLIC = resolveDir('public', 'index.html');
+const SEED_DB = path.join(resolveDir('data', 'db.json'), 'db.json');
+// Literal requires are picked up by Vercel's Node File Trace, so the seed
+// data and the HTML shell end up inside the function bundle regardless of
+// where __dirname / process.cwd() point at runtime.
+const SEED = require('./data/db.json');
+const INDEX_HTML = require('./data/shell.js');
+// Serverless filesystems are read-only: keep the mutable copy in /tmp.
+const DB_PATH = IS_VERCEL ? path.join(os.tmpdir(), 'grafit-db.json') : SEED_DB;
+const UPLOADS = IS_VERCEL ? path.join(os.tmpdir(), 'grafit-uploads') : path.join(ROOT, 'uploads');
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 
 fs.mkdirSync(UPLOADS, { recursive: true });
-let db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
+let db;
+if (IS_VERCEL) {
+  // On a warm instance keep whatever was written earlier; otherwise seed /tmp.
+  db = fs.existsSync(DB_PATH) ? JSON.parse(fs.readFileSync(DB_PATH, 'utf8')) : JSON.parse(JSON.stringify(SEED));
+  if (!fs.existsSync(DB_PATH)) fs.writeFileSync(DB_PATH, JSON.stringify(db));
+} else {
+  db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
+}
 
 function save() {
   const tmp = DB_PATH + '.tmp';
@@ -296,20 +319,28 @@ function overview() {
 // ---------------------------------------------------------------- static files
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.pdf': 'application/pdf', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
 function serveStatic(req, res, pathname) {
-  let rel = decodeURIComponent(pathname);
-  if (rel.startsWith('/uploads/')) rel = rel; else if (rel === '/' ) rel = '/index.html';
-  const base = rel.startsWith('/uploads/') ? ROOT : PUBLIC;
-  const file = path.resolve(base, '.' + rel);
-  if (!file.startsWith(base + path.sep) && file !== path.join(base, 'index.html')) return fail(res, 403, 'Доступ запрещён');
-  fs.stat(file, (err, stat) => {
-    if (err || !stat.isFile()) {
-      if (!path.extname(rel)) return serveIndex(res, pathname, req.headers.host);
-      return fail(res, 404, 'Не найдено');
+  return new Promise(resolve => {
+    let rel = decodeURIComponent(pathname);
+    const isUpload = rel.startsWith('/uploads/');
+    if (!isUpload && rel === '/') rel = '/index.html';
+    const base = isUpload ? UPLOADS : PUBLIC;
+    const file = isUpload ? path.resolve(UPLOADS, path.basename(rel)) : path.resolve(PUBLIC, '.' + rel);
+    if (!file.startsWith(base + path.sep) && file !== path.join(base, 'index.html')) {
+      fail(res, 403, 'Доступ запрещён'); return resolve();
     }
-    const ext = path.extname(file).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': stat.size,
-      'Cache-Control': rel.startsWith('/img/') || rel.startsWith('/assets/') ? 'public, max-age=604800' : 'no-cache' });
-    fs.createReadStream(file).pipe(res);
+    fs.stat(file, (err, stat) => {
+      if (err || !stat.isFile()) {
+        if (!path.extname(rel)) return serveIndex(res, pathname, req.headers.host).then(resolve);
+        fail(res, 404, 'Не найдено'); return resolve();
+      }
+      const ext = path.extname(file).toLowerCase();
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': stat.size,
+        'Cache-Control': rel.startsWith('/img/') || rel.startsWith('/assets/') ? 'public, max-age=604800' : 'no-cache' });
+      const stream = fs.createReadStream(file);
+      stream.on('end', resolve);
+      stream.on('error', () => { if (!res.headersSent) fail(res, 500, 'Ошибка чтения'); resolve(); });
+      stream.pipe(res);
+    });
   });
 }
 /* Lightweight server-side metadata injection so crawlers that do not run JS
@@ -355,21 +386,31 @@ function seoForPath(pathname) {
   return title ? { title, description, image, jsonld } : null;
 }
 function serveIndex(res, pathname = '/', host = 'localhost') {
-  fs.readFile(path.join(PUBLIC, 'index.html'), (err, buf) => {
-    if (err) return send(res, 500, 'index.html не найден', { 'Content-Type': 'text/plain; charset=utf-8' });
-    let html = buf.toString('utf8');
-    const seo = seoForPath(pathname);
-    if (seo) {
-      html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(seo.title) + '</title>')
-        .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(seo.description) + '">')
-        .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + esc('https://' + (host || 'localhost') + pathname) + '">')
-        .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(seo.title) + '">')
-        .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(seo.description) + '">')
-        .replace(/<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + esc(seo.image || '/img/hero-pc.webp') + '">');
-      if (seo.jsonld) html = html.replace('</head>', '<script type="application/ld+json">' + JSON.stringify(seo.jsonld).replace(/</g, '\\u003c') + '</script>\n</head>');
-    }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-    res.end(html);
+  return new Promise(resolve => {
+    const finish = html => {
+      const seo = seoForPath(pathname);
+      if (seo) {
+        html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(seo.title) + '</title>')
+          .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(seo.description) + '">')
+          .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + esc('https://' + (host || 'localhost') + pathname) + '">')
+          .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(seo.title) + '">')
+          .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(seo.description) + '">')
+          .replace(/<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + esc(seo.image || '/img/hero-pc.webp') + '">');
+        if (seo.jsonld) html = html.replace('</head>', '<script type="application/ld+json">' + JSON.stringify(seo.jsonld).replace(/</g, '\\u003c') + '</script>\n</head>');
+      }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      res.end(html);
+      resolve();
+    };
+    // In serverless use the inlined shell: no filesystem dependency at all.
+    if (IS_VERCEL) return finish(INDEX_HTML);
+    fs.readFile(path.join(PUBLIC, 'index.html'), (err, buf) => {
+      if (err && !INDEX_HTML) {
+        send(res, 500, 'index.html не найден', { 'Content-Type': 'text/plain; charset=utf-8' });
+        return resolve();
+      }
+      finish(buf ? buf.toString('utf8') : INDEX_HTML);
+    });
   });
 }
 
@@ -692,8 +733,23 @@ function sitemapXml(host) {
 }
 
 // ---------------------------------------------------------------- server
-const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
+/* Newer Vercel builds hand the function the rewrite *destination* path in
+   req.url instead of the path the browser requested. Our rewrite carries the
+   original path in ?__path=..., so restore it before routing. Older builds
+   deliver the original URL and simply have no __param — that case is a no-op. */
+function restoreVercelPath(req) {
+  const host = req.headers.host || 'localhost';
+  let url = new URL(req.url, 'http://' + host);
+  const original = url.searchParams.get('__path');
+  if (original && original.startsWith('/') && !original.includes('..') && original.length < 2048) {
+    url.searchParams.delete('__path');
+    const rest = url.searchParams.toString();
+    url = new URL(original + (rest ? '?' + rest : ''), 'http://' + host);
+  }
+  return url;
+}
+const handler = async (req, res) => {
+  const url = IS_VERCEL ? restoreVercelPath(req) : new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
   const pathname = url.pathname;
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -703,6 +759,16 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /cart\nDisallow: /api/\nDisallow: /uploads/\nDisallow: /*?*\nSitemap: https://' + req.headers.host + '/sitemap.xml\n', { 'Content-Type': 'text/plain; charset=utf-8' });
   }
   if (pathname === '/sitemap.xml') return send(res, 200, sitemapXml(req.headers.host), { 'Content-Type': 'application/xml; charset=utf-8' });
+  if (pathname === '/api/health') {
+    return send(res, 200, JSON.stringify({ ok: true, mode: IS_VERCEL ? 'vercel-serverless' : 'node-server',
+      node: process.version, cwd: process.cwd(), dirname: __dirname, public: PUBLIC,
+      publicFound: fs.existsSync(path.join(PUBLIC, 'index.html')), shell: INDEX_HTML.length,
+      db: db.products.length + ' products', writable: DB_PATH, env: IS_VERCEL ? 'VERCEL' : 'local' }),
+      { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  }
+
+  // Home page: always render through the function so crawler metadata is present.
+  if (pathname === '/' && req.method === 'GET') return serveIndex(res, '/', req.headers.host);
 
   if (pathname.startsWith('/api/')) {
     if (req.method !== 'GET' && !originOk(req)) return fail(res, 403, 'Запрос с другого источника запрещён');
@@ -720,7 +786,13 @@ const server = http.createServer(async (req, res) => {
     }
     return fail(res, 404, 'Метод не найден');
   }
-  serveStatic(req, res, pathname);
-});
+  await serveStatic(req, res, pathname);
+};
 
-server.listen(PORT, HOST, () => console.log(`ГРАФИТ store running on http://${HOST}:${PORT}`));
+/* Local / VPS / Render / Railway: a normal long-running HTTP server.
+   Vercel: api/index.js re-exports this handler as a serverless function. */
+if (require.main === module) {
+  http.createServer((req, res) => { handler(req, res).catch(e => { console.error(e); fail(res, 500, 'Внутренняя ошибка сервера'); }); })
+    .listen(PORT, HOST, () => console.log(`ГРАФИТ store running on http://${HOST}:${PORT}`));
+}
+module.exports = handler;
